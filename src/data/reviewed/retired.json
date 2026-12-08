@@ -1,0 +1,176 @@
+[
+  {
+    "id": "web-interview-vue-data-object-add-attrs-afb924d7",
+    "title": "Vue中给对象添加新属性界面不刷新?",
+    "replacementId": "vue-ref-reactive",
+    "reason": "Vue 2 属性新增限制已不适合作为 Vue 3 题目；合并到响应式边界"
+  },
+  {
+    "id": "web-interview-vue-communication-dc2978b8",
+    "title": "Vue组件间通信方式都有哪些?",
+    "replacementId": "vue-props-emits",
+    "reason": "与现代组件通信题合并，去掉实例事件总线"
+  },
+  {
+    "id": "web-interview-vue-bind-c16ff304",
+    "title": "说说你对双向绑定的理解?",
+    "replacementId": "vue-v-model",
+    "reason": "与 Vue 3 组件 v-model 题合并"
+  },
+  {
+    "id": "web-interview-vue-mixin-100ae59d",
+    "title": "说说你对vue的mixin的理解，有什么应用场景？",
+    "replacementId": "vue-composable",
+    "reason": "合并到组合式函数复用题；mixin 并非被统一移除"
+  },
+  {
+    "id": "web-interview-vue-observable-6370312e",
+    "title": "Vue.observable你有了解过吗？说说看",
+    "replacementId": "vue-ref-reactive",
+    "reason": "Vue 2 API 已由 Vue 3 响应式 API 替代"
+  },
+  {
+    "id": "web-interview-vue-cors-2894eaa3",
+    "title": "Vue项目中你是如何解决跨域的呢？",
+    "replacementId": "vite-proxy",
+    "reason": "合并到开发代理与部署边界题"
+  },
+  {
+    "id": "web-interview-vue-404-79a417ec",
+    "title": "vue项目本地开发完成后部署到服务器后报404是什么原因呢？",
+    "replacementId": "vite-deploy",
+    "reason": "合并到部署路由与资源路径题"
+  },
+  {
+    "id": "web-interview-vue-vue3-vue2-b4cc86df",
+    "title": "Vue3有了解过吗？能说说跟Vue2的区别吗？",
+    "replacementId": "web-interview-vue-vue-01ffec76",
+    "reason": "迁移对比内容合并到 Vue 概览和相关现代题"
+  },
+  {
+    "id": "web-interview-vue3-goal-2b462b2e",
+    "title": "Vue3.0的设计目标是什么？做了哪些优化?",
+    "replacementId": "web-interview-vue-vue-01ffec76",
+    "reason": "重复的版本介绍合并"
+  },
+  {
+    "id": "web-interview-vue3-performance-06423459",
+    "title": "Vue3.0 性能提升主要是通过哪几方面体现的？",
+    "replacementId": "web-interview-vue-diff-03f48b60",
+    "reason": "编译与运行时优化合并到渲染原理"
+  },
+  {
+    "id": "web-interview-react-super-super-props-43e06801",
+    "title": "super()和super(props)有什么区别？",
+    "replacementId": "web-interview-react-life-cycle-7f9b9eb9",
+    "reason": "类构造函数细节合并到生命周期题"
+  },
+  {
+    "id": "web-interview-react-binding-events-b86f933e",
+    "title": "React事件绑定的方式有哪些？区别？",
+    "replacementId": "web-interview-react-syntheticevent-76cd1c1e",
+    "reason": "事件绑定细节合并到现代事件机制"
+  },
+  {
+    "id": "web-interview-react-key-c42f630c",
+    "title": "React中的key有什么作用？",
+    "replacementId": "react-key",
+    "reason": "合并重复 key 题"
+  },
+  {
+    "id": "web-interview-react-class-function-component-3a2712fc",
+    "title": "说说对React中类组件和函数组件的理解？有什么区别？",
+    "replacementId": "web-interview-react-building-components-a86eb65f",
+    "reason": "组件形式与生命周期内容合并"
+  },
+  {
+    "id": "web-interview-react-how-to-use-redux-d87df3e5",
+    "title": "你在React项目中是如何使用Redux的? 项目结构是如何划分的？",
+    "replacementId": "web-interview-react-redux-e288e093",
+    "reason": "合并 Redux 原理与现代实践"
+  },
+  {
+    "id": "web-interview-react-render-8c0e0973",
+    "title": "说说React render方法的原理？在什么时候会被触发？",
+    "replacementId": "react-render",
+    "reason": "合并渲染与提交题"
+  },
+  {
+    "id": "web-interview-react-improve-render-684923e8",
+    "title": "说说你是如何提高组件的渲染效率的？在React中如何避免不必要的render？",
+    "replacementId": "web-interview-react-improve-performance-aa2a898f",
+    "reason": "合并重复性能优化题"
+  },
+  {
+    "id": "web-interview-react-summary-163f2cc9",
+    "title": "说说你在使用React 过程中遇到的常见问题？如何解决?",
+    "replacementId": "web-interview-react-improve-performance-aa2a898f",
+    "reason": "下架重复综合题，知识拆入相应主问题"
+  },
+  {
+    "id": "web-interview-javascript-js-data-structure-f338703f",
+    "title": "说说你了解的js数据结构？",
+    "replacementId": "web-interview-algorithm-structure-a27d92f5",
+    "reason": "通用数据结构合并到算法分类"
+  },
+  {
+    "id": "web-interview-es6-array-74cdc927",
+    "title": "ES6中数组新增了哪些扩展?",
+    "replacementId": "web-interview-javascript-array-api-b20821aa",
+    "reason": "数组 API 合并，避免按 ES6 年份重复分类"
+  },
+  {
+    "id": "web-interview-es6-decorator-c5173ecb",
+    "title": "你是怎么理解ES6中 Decorator 的？使用场景？",
+    "replacementId": "web-interview-typescript-decorator-11737dbf",
+    "reason": "装饰器不是 ES2015 特性，合并到标准与旧装饰器对比题"
+  },
+  {
+    "id": "web-interview-css-box-023b9729",
+    "title": "说说你对盒子模型的理解?",
+    "replacementId": "css-box-model",
+    "reason": "重复盒模型题合并"
+  },
+  {
+    "id": "web-interview-css-flexbox-2ec02e9d",
+    "title": "说说flexbox（弹性盒布局模型）,以及适用场景？",
+    "replacementId": "css-flex-grid",
+    "reason": "Flex/Grid 选型与基本使用合并"
+  },
+  {
+    "id": "web-interview-css-responsive-layout-2f7fcfe4",
+    "title": "什么是响应式设计？响应式设计的基本原理是什么？如何做？",
+    "replacementId": "css-responsive",
+    "reason": "合并响应式设计题"
+  },
+  {
+    "id": "web-interview-css-less-12px-470f761d",
+    "title": "让Chrome支持小于12px 的文字方式有哪些？区别？",
+    "replacementId": "css-responsive",
+    "reason": "下架历史字体大小兼容技巧，保留可读性与响应式原则"
+  },
+  {
+    "id": "web-interview-webpack-webpack-23359634",
+    "title": "说说你对webpack的理解？解决了什么问题？",
+    "replacementId": "webpack-flow",
+    "reason": "构建概览合并"
+  },
+  {
+    "id": "web-interview-webpack-build-process-610ffaef",
+    "title": "说说webpack的构建流程?",
+    "replacementId": "webpack-flow",
+    "reason": "重复构建流程合并"
+  },
+  {
+    "id": "web-interview-webpack-loader-plugin-48ab5375",
+    "title": "说说Loader和Plugin的区别？编写Loader，Plugin的思路？",
+    "replacementId": "webpack-loader-plugin",
+    "reason": "合并 Loader 与 Plugin 对比"
+  },
+  {
+    "id": "web-interview-webpack-proxy-e52d61dd",
+    "title": "说说webpack proxy工作原理？为什么能解决跨域?",
+    "replacementId": "vite-proxy",
+    "reason": "同源开发代理原理合并，避免重复旧配置"
+  }
+]

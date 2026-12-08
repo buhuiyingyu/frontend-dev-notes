@@ -1,0 +1,26 @@
+import type { Question } from '../types'
+
+export const viteQuestions: Question[] = [
+  { id: 'vite-dev-build', category: 'vite', reviewedAt: '2026-12-08', version: 'Vite 8', topic: '开发原理', title: 'Vite 的开发服务器和生产构建有什么区别？', tags: ['高频', '原理'],
+    summary: '开发时按需转换并提供模块，结合原生 ESM 和热更新优化反馈速度；生产构建则打包、优化资源，生成适合部署的产物。',
+    detail: '不要把“开发时按需提供模块”理解成生产环境也直接发送所有源码文件。构建底层随 Vite 版本变化：本项目安装的 Vite 8 使用 Rolldown，旧版本资料中常见 Rollup。\n\n面试时先说明开发 / 构建的区别，再结合使用版本讨论具体实现。',
+    source: 'https://vite.dev/guide/' },
+  { id: 'vite-hmr', category: 'vite', reviewedAt: '2026-12-08', version: 'Vite 8', topic: '开发原理', title: 'HMR 和整页刷新有什么区别？', tags: ['HMR'],
+    summary: 'HMR 尝试替换受影响模块并保留应用中可保留的状态，整页刷新则重新加载页面。模块无法被安全接受时，热更新也可能退化为刷新。',
+    detail: 'React Fast Refresh 或 Vue 的 HMR 集成负责框架层面的组件更新。不是任何代码变化都能保留状态，例如模块导出结构或组件身份改变可能导致重置。',
+    source: 'https://vite.dev/guide/features.html#hot-module-replacement' },
+  { id: 'vite-alias', category: 'vite', reviewedAt: '2026-12-08', version: 'Vite 8', topic: '配置', title: 'TypeScript paths 与 Vite 的路径解析如何保持一致？', tags: ['路径别名', '配置'], legacyArticleId: 'vite-config',
+    summary: 'TypeScript paths 描述类型检查时的路径映射，不自动改写运行时导入。Vite 8 可显式启用 resolve.tsconfigPaths 读取映射，也可手动配置 alias；按项目选择一种一致的解析方案。',
+    detail: '```ts\n// vite.config.ts（Vite 8，默认不开启此选项）\nexport default { resolve: { tsconfigPaths: true } }\n```\n\n```json\n{ "compilerOptions": { "paths": { "@/*": ["./src/*"] } } }\n```\n\nTS paths 不要求配置 baseUrl；TS 6 已弃用 baseUrl，迁移到 TS 7 应按新配置要求处理。旧 Vite 或需要特殊路径规则时可使用 resolve.alias，并与类型检查配置保持一致。\n\nVite 8 使用 Rolldown，并以 Oxc 承担相关转换工作；旧版 esbuild/Rollup 专用配置应根据迁移说明调整。', source: 'https://vite.dev/config/shared-options.html#resolve-tsconfigpaths' },
+  { id: 'vite-env', category: 'vite', reviewedAt: '2026-12-08', version: 'Vite 8', topic: '配置', title: 'VITE_ 环境变量能保存 API 密钥吗？', tags: ['高频', '环境变量'], legacyArticleId: 'vite-config',
+    summary: '不能。默认以 VITE_ 开头的环境变量可以被客户端代码访问，并在构建时进入产物，适合公开配置，不适合秘密。模型 API 密钥应保存在服务端。',
+    detail: '```ts\nconst apiBase = import.meta.env.VITE_API_BASE\n```\n\n环境文件中的自定义值通常以字符串形式读取，布尔值和数字需要显式转换。改动环境文件后也应确认开发服务器已重新加载配置。',
+    pitfall: '.env 被 Git 忽略，只能避免提交源码泄漏，不能阻止已经进入浏览器产物的变量被读取。', source: 'https://vite.dev/guide/env-and-mode.html' },
+  { id: 'vite-proxy', category: 'vite', reviewedAt: '2026-12-08', version: 'Vite 8', topic: '构建部署', title: '开发代理为什么在部署后不生效？', tags: ['高频', '代理'], legacyArticleId: 'vite-build',
+    summary: 'server.proxy 属于开发服务器配置，静态构建产物不会包含代理服务。部署后需要实际服务器、网关或后端 CORS 配置处理 API 请求。',
+    detail: '本地 /api 转发成功不代表部署后也存在同一路由。排查时检查浏览器的最终请求地址、部署域名与服务端返回，而不是只修改本地代理。',
+    source: 'https://vite.dev/config/server-options.html#server-proxy' },
+  { id: 'vite-deploy', category: 'vite', reviewedAt: '2026-12-08', version: 'Vite 8', topic: '构建部署', title: '静态部署后刷新页面 404，或者资源加载失败，怎么排查？', tags: ['部署', '路由'], legacyArticleId: 'vite-build',
+    summary: '先区分页面路由 404 和资源路径错误。History 路由通常需要服务器回退到 index.html；部署在子目录时，要让 base 和实际资源路径一致。',
+    detail: 'Hash 路由把页面路径放在 # 后面，请求服务器时不携带该片段，适合基础静态托管。\n\n```sh\nnpm run build\nnpm run preview\n```\n\npreview 用来本地验证产物，不是生产服务。测试时直接打开深层链接并刷新，不能只从首页点击进入。', source: 'https://vite.dev/guide/static-deploy.html' },
+]

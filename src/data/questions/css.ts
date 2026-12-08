@@ -1,0 +1,28 @@
+import type { Question } from '../types'
+
+export const cssQuestions: Question[] = [
+  { id: 'css-box-model', category: 'css', reviewedAt: '2026-12-08', version: '现代浏览器；按特性检查兼容性', topic: '基础与层叠', title: '标准盒模型和 border-box 有什么区别？', tags: ['高频', '盒模型'],
+    summary: 'content-box 的 width 只包含内容区，padding 和 border 会增加实际宽度；border-box 的 width 包含内容、内边距和边框，但都不包含 margin。',
+    detail: '例如 width: 200px、padding: 20px、border: 1px 时，content-box 的边框盒宽度是 242px，border-box 则是 200px。\n\n```css\n*, *::before, *::after {\n  box-sizing: border-box;\n}\n```\n\n统一盒模型能减少布局计算，但仍需检查长文本和子元素的最小宽度。',
+    followups: ['为什么设置 width: 100% 后加 padding 会溢出？'], source: 'https://developer.mozilla.org/en-US/docs/Web/CSS/box-sizing' },
+  { id: 'css-cascade', category: 'css', reviewedAt: '2026-12-08', version: '现代浏览器；按特性检查兼容性', topic: '基础与层叠', title: 'CSS 冲突时，是选择器权重最高的样式生效吗？', tags: ['高频', '层叠'],
+    summary: '不一定。先比较来源、重要性和层叠层，再比较选择器优先级；在适用的其他条件也相同时，后声明的规则优先。',
+    detail: '选择器优先级通常按 ID、类/属性/伪类、类型/伪元素分组比较，不能简单当作十进制数字相加。\n\n`:where()` 的优先级为零；`:is()` 采用参数中最高的优先级。普通声明中，未分层样式优先于命名层内的样式；`!important` 会改变相关层级顺序。',
+    pitfall: '只提高选择器权重，无法解决所有层叠冲突。先在开发者工具中查看最终生效的声明与所属层。', source: 'https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascade/Cascade' },
+  { id: 'css-flex-grid', category: 'css', reviewedAt: '2026-12-08', version: '现代浏览器；按特性检查兼容性', topic: '布局', title: 'Flexbox 和 Grid 分别适合什么场景？', tags: ['高频', '布局'], legacyArticleId: 'css-grid',
+    summary: 'Flexbox 主要组织一维的行或列，适合工具栏、按钮组；Grid 同时控制行列，适合卡片网格和页面区域。两者可以组合使用。',
+    detail: 'Flex 的换行行之间通常独立分配空间；Grid 的轨道提供跨行对齐关系。\n\n```css\n.cards {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));\n  gap: 20px;\n}\n.card-actions {\n  display: flex;\n  gap: 8px;\n}\n```\n\nFlex 的主轴由 flex-direction 决定；justify-content 管理主轴分配，align-items 管理交叉轴对齐。flex-grow/shrink/basis 决定自由空间分配与收缩，子项自动最小尺寸仍可能阻止收缩。Grid 的二维轨道更适合多行需要对齐的区域。',
+    followups: ['auto-fit 和 auto-fill 在剩余空间上有什么区别？'], source: 'https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Relationship_of_grid_layout_with_other_layout_methods' },
+  { id: 'css-overflow', category: 'css', reviewedAt: '2026-12-08', version: '现代浏览器；按特性检查兼容性', topic: '布局', title: '为什么 Flex / Grid 子元素会把容器撑破？', tags: ['易错点', '溢出'], legacyArticleId: 'css-grid',
+    summary: '子元素默认的自动最小尺寸可能受到长文本或内容宽度限制，导致无法继续缩小。常见处理是设置 min-width: 0，再为内容选择换行或局部滚动。',
+    detail: '```css\n.content { min-width: 0; }\n.text { overflow-wrap: anywhere; }\npre { overflow-x: auto; }\n.layout { grid-template-columns: minmax(0, 1fr) 240px; }\n```\n\n长代码应保留排版并局部滚动。普通说明文字可换行，不必把所有溢出都隐藏。',
+    pitfall: '给 body 加 overflow-x: hidden 可能只遮住问题，还会裁掉内容和焦点轮廓。', source: 'https://developer.mozilla.org/en-US/docs/Web/CSS/min-width' },
+  { id: 'css-responsive', category: 'css', reviewedAt: '2026-12-08', version: '现代浏览器；按特性检查兼容性', topic: '响应式与主题', title: '响应式布局只需要写几个媒体查询吗？', tags: ['响应式', '实践'],
+    summary: '媒体查询负责在关键宽度切换布局，基础布局还应使用弹性尺寸、合理的最小宽度和内容换行。断点应由内容是否拥挤决定。',
+    detail: '优先让容器自然伸缩，再在必要位置切换列数或导航形式。\n\n```css\n.container { width: min(100% - 32px, 1200px); margin-inline: auto; }\n.title { font-size: clamp(24px, 4vw, 36px); }\n@media (width < 768px) {\n  .layout { grid-template-columns: 1fr; }\n}\n```\n\n检查小屏、横屏、长内容、200% 缩放，以及触屏上的点击区域。',
+    source: 'https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design' },
+  { id: 'css-variables', category: 'css', reviewedAt: '2026-12-08', version: '现代浏览器；按特性检查兼容性', topic: '响应式与主题', title: '如何用 CSS 变量实现深浅主题？', tags: ['CSS 变量', '主题'], legacyArticleId: 'css-tokens',
+    summary: '把背景、文字和强调色定义为语义变量，在根节点切换主题类来覆盖变量。组件引用语义变量，就不必逐个修改颜色。',
+    detail: '```css\n:root { --surface: #fff; --text: #27312c; }\n.dark { --surface: #202722; --text: #e8ede9; }\n.card { background: var(--surface); color: var(--text); }\n```\n\n主题除了正文颜色，还要覆盖边框、禁用状态、焦点状态和表单控件的 color-scheme。',
+    pitfall: '自定义属性通常会继承；局部组件的覆盖可能使全局主题看起来没有生效。', source: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties' },
+]

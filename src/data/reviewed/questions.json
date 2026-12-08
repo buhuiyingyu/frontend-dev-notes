@@ -1,0 +1,3248 @@
+[
+  {
+    "id": "web-interview-vue-vue-01ffec76",
+    "category": "vue",
+    "topic": "核心问答",
+    "title": "说说你对vue的理解?",
+    "tags": [
+      "vue",
+      "已修订"
+    ],
+    "summary": "Vue 是渐进式 UI 框架，通过声明式模板、响应式状态和组件组织界面。Vue 3 同时支持 Options API 和 Composition API，组合式 API 更便于按业务逻辑组织和复用代码。",
+    "detail": "状态变化会触发依赖它的渲染更新；编译器把模板转换为渲染函数，并提供静态分析信息帮助运行时更新。虚拟 DOM 不是“必然比直接操作 DOM 快”，优势还包括声明式开发和组件组合。\n\n新项目通常使用单文件组件和 `<script setup>`。框架负责界面组织，路由、持久化、权限和请求缓存仍需应用设计。Options API 仍受支持，不应把它等同于 Vue 2。",
+    "source": "https://vuejs.org/guide/introduction.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/vue/vue.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Vue 3.5 稳定版"
+  },
+  {
+    "id": "web-interview-vue-spa-85a3a980",
+    "category": "vue",
+    "topic": "核心问答",
+    "title": "说说你对SPA（单页应用）的理解?",
+    "tags": [
+      "vue",
+      "已修订"
+    ],
+    "summary": "SPA 在初次加载后主要由客户端路由切换视图，通常不为每次导航重新加载整份文档。它与 SSR 并不互斥：服务端生成首屏后也可以接管为客户端导航。",
+    "detail": "优势是共享布局和连续交互；成本包括 JavaScript 下载与执行、首屏等待和路由回退配置。静态部署的 history 路由需要服务端把应用路径交给入口文档，但 API 和真实缺失资源不应无条件回退。\n\n内容型页面可结合 SSR/SSG；后台应用可采用客户端渲染。用首屏和交互指标验证选择，不要只用“SPA 不利于 SEO”作绝对判断。",
+    "source": "https://vuejs.org/guide/scaling-up/ssr.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/vue/spa.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Vue 3.5 稳定版"
+  },
+  {
+    "id": "web-interview-vue-show-if-8997ad77",
+    "category": "vue",
+    "topic": "核心问答",
+    "title": "Vue中的v-show和v-if怎么理解？",
+    "tags": [
+      "vue",
+      "已修订"
+    ],
+    "summary": "v-if 按条件创建和销毁分支；v-show 保留元素与组件，只切换显示样式。前者适合不常出现、创建成本需要延后的内容，后者适合频繁显隐。",
+    "detail": "v-if 切换会触发组件挂载和卸载；v-show 隐藏时订阅、定时器和状态仍然存在，应单独控制昂贵工作。v-show 不支持 template，也不能与 v-else 组合。\n\n例如普通下拉面板可以用 v-show；只有点开才初始化的重编辑器更适合 v-if。需要保存已访问组件实例时考虑 KeepAlive，而不是依赖 display 隐藏来解决全部生命周期需求。",
+    "source": "https://vuejs.org/guide/essentials/conditional.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/vue/show_if.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Vue 3.5 稳定版"
+  },
+  {
+    "id": "web-interview-vue-new-vue-e0fa2a28",
+    "category": "vue",
+    "topic": "核心问答",
+    "title": "Vue 3 从 createApp 到组件挂载经历了什么？",
+    "tags": [
+      "vue",
+      "已修订"
+    ],
+    "summary": "Vue 3 使用 createApp 创建应用，通过 app.mount 把根组件挂载到容器。组件初始化时建立 props、setup 状态和渲染作用，再执行首次渲染与 DOM 提交。",
+    "detail": "```ts\nimport { createApp } from \"vue\"\nimport App from \"./App.vue\"\nconst app = createApp(App)\napp.mount(\"#app\")\n```\n\n插件应在挂载前通过 app.use 安装。setup 阶段不要假设 DOM 已存在；需要访问挂载后的元素时使用 onMounted 和模板 ref。后续状态更新会经过调度批量刷新，调用 mount 不等于每次更新都重新创建应用。",
+    "source": "https://vuejs.org/api/application.html#createapp",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/vue/new_vue.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Vue 3.5 稳定版"
+  },
+  {
+    "id": "web-interview-vue-lifecycle-ae108bd0",
+    "category": "vue",
+    "topic": "核心问答",
+    "title": "说说你对Vue生命周期的理解?",
+    "tags": [
+      "vue",
+      "已修订"
+    ],
+    "summary": "组合式 API 通过 onMounted、onUpdated、onUnmounted 等钩子描述组件生命周期。挂载后访问 DOM，更新后读取提交结果，卸载时清理组件创建的外部资源。",
+    "detail": "钩子应在 setup 的同步执行期间注册，避免在异步回调中丢失当前组件上下文。onMounted 不保证所有异步子组件都已完成。\n\n事件监听、定时器和连接要成对释放。KeepAlive 组件还需要考虑 onActivated/onDeactivated；进入停用状态不等于卸载。服务端渲染不会调用 DOM 挂载钩子。不要在 onUpdated 内无条件改状态，否则可能产生更新循环。",
+    "source": "https://vuejs.org/guide/essentials/lifecycle.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/vue/lifecycle.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Vue 3.5 稳定版"
+  },
+  {
+    "id": "web-interview-vue-if-for-057c1edb",
+    "category": "vue",
+    "topic": "核心问答",
+    "title": "为什么Vue中的v-if和v-for不建议一起用?",
+    "tags": [
+      "vue",
+      "已修订"
+    ],
+    "summary": "Vue 3 中同一元素上的 v-if 优先于 v-for，因此 v-if 无法直接访问该 v-for 的迭代变量。应先计算过滤结果，或使用外层 template 分开表达条件和循环。",
+    "detail": "```vue\n<li v-for=\"user in activeUsers\" :key=\"user.id\">\n  {{ user.name }}\n</li>\n```\n\nactiveUsers 可由 computed 过滤得到。若控制整份列表是否显示，把 v-if 放在列表容器上。Vue 2 与 Vue 3 的优先级不同，迁移时不能照搬旧结论；列表 key 应表达数据身份，而不是临时生成值。",
+    "source": "https://vuejs.org/guide/essentials/list.html#v-for-with-v-if",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/vue/if_for.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Vue 3.5 稳定版"
+  },
+  {
+    "id": "web-interview-vue-first-page-time-05b0faf7",
+    "category": "vue",
+    "topic": "核心问答",
+    "title": "SPA（单页应用）首屏加载速度慢怎么解决？",
+    "tags": [
+      "vue",
+      "已修订"
+    ],
+    "summary": "先区分网络、JavaScript 执行和渲染瓶颈，再针对首屏关键路径优化。DOMContentLoaded 只是文档解析相关事件，不等于用户看到主要内容的时间。",
+    "detail": "使用 LCP、INP、CLS 和 Performance 面板观察真实设备。按路由加载代码、优化首屏图片尺寸与优先级、减少阻塞脚本，并避免不必要的串行接口请求。\n\n内容页面可考虑 SSR/SSG；仍需控制 hydration 和客户端脚本成本。拆包后关注关键请求数量，不要把所有内容都懒加载导致首屏瀑布。用线上分位数和相同网络条件复测，而不是只比较本地启动时间。",
+    "source": "https://vuejs.org/guide/best-practices/performance.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/vue/first_page_time.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Vue 3.5 稳定版"
+  },
+  {
+    "id": "web-interview-vue-data-031a78b2",
+    "category": "vue",
+    "topic": "核心问答",
+    "title": "为什么data属性是一个函数而不是一个对象？",
+    "tags": [
+      "vue",
+      "已修订"
+    ],
+    "summary": "Options API 的 data 函数为每个组件实例创建独立状态对象，避免多个实例意外共享同一份可变数据。Composition API 在每次 setup 调用中创建 ref/reactive 也能实现实例隔离。",
+    "detail": "```ts\nexport default {\n  data() { return { count: 0 } }\n}\n```\n\n不要把“data 是函数”理解为函数内引用的一切都会自动复制。如果返回外部的同一个对象，实例仍会共享它。需要跨组件共享时应明确使用 store 或注入；SSR 中共享的模块级可变状态可能跨请求泄漏，需按请求创建。",
+    "source": "https://vuejs.org/api/options-state.html#data",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/vue/data.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Vue 3.5 稳定版"
+  },
+  {
+    "id": "web-interview-vue-components-plugin-d64ba19f",
+    "category": "vue",
+    "topic": "核心问答",
+    "title": "Vue中组件和插件有什么区别？",
+    "tags": [
+      "vue",
+      "已修订"
+    ],
+    "summary": "组件封装可组合的 UI；插件通过 install 向应用安装跨组件能力。Vue 3 的注册作用域是应用实例，通常使用 app.component、app.directive、app.provide 和 app.use。",
+    "detail": "```ts\nconst apiPlugin = {\n  install(app, options) { app.provide(\"api\", options.client) }\n}\n```\n\n应用初始化时安装插件，组件通过 inject 读取服务。全局注册应克制，局部导入更容易追踪依赖和按需构建。多个应用可以安装不同配置；SSR 服务不要把用户凭证保存到跨请求共享的插件单例中。",
+    "source": "https://vuejs.org/guide/reusability/plugins.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/vue/components_plugin.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Vue 3.5 稳定版"
+  },
+  {
+    "id": "web-interview-vue-nexttick-39a27133",
+    "category": "vue",
+    "topic": "核心问答",
+    "title": "说说你对nexttick的理解?",
+    "tags": [
+      "vue",
+      "已修订"
+    ],
+    "summary": "nextTick 等待 Vue 已安排的 DOM 更新刷新完成，适合在修改响应式状态后读取更新后的元素。它不承诺网络完成、图片加载完成或浏览器已经绘制一帧。",
+    "detail": "```ts\ncount.value++\nawait nextTick()\n// 此处可以读取本次 Vue 更新后的 DOM\n```\n\n多个同步状态变化通常被批量处理。需要尺寸变化通知时考虑 ResizeObserver；协调动画帧时考虑 requestAnimationFrame，但仍不能把它当作所有异步布局都稳定的保证。不要在循环中不断 nextTick 来模拟任务调度。",
+    "source": "https://vuejs.org/api/general.html#nexttick",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/vue/nexttick.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Vue 3.5 稳定版"
+  },
+  {
+    "id": "web-interview-vue-slot-20bcbafd",
+    "category": "vue",
+    "topic": "核心问答",
+    "title": "说说你对slot的理解？slot使用场景有哪些？",
+    "tags": [
+      "vue",
+      "已修订"
+    ],
+    "summary": "插槽由父组件提供内容，子组件决定内容放置位置；作用域插槽让子组件向该内容暴露数据。插槽内容的表达式仍在声明它的父组件作用域中求值。",
+    "detail": "```vue\n<DataList v-slot=\"{ item }\">\n  <strong>{{ item.name }}</strong>\n</DataList>\n```\n\n子组件通过 `<slot :item=\"item\" />` 传出数据。具名插槽可组织 header/footer 等区域，默认内容用于父组件未提供插槽时。不要把作用域插槽误解为子组件直接修改父组件状态；状态修改仍应通过明确事件完成。",
+    "source": "https://vuejs.org/guide/components/slots.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/vue/slot.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Vue 3.5 稳定版"
+  },
+  {
+    "id": "web-interview-vue-key-a57574eb",
+    "category": "vue",
+    "topic": "核心问答",
+    "title": "你知道vue中key的原理吗？说说你对它的理解？",
+    "tags": [
+      "vue",
+      "已修订"
+    ],
+    "summary": "key 表达同级节点的稳定身份，帮助更新时判断复用、移动和移除。改变 key 会让原组件被销毁并创建新实例，因此会重置局部状态。",
+    "detail": "列表应使用服务端记录 ID 等稳定键。数组下标在插入或排序后可能让输入状态跟随位置而非记录；随机 key 则每次都破坏复用。\n\n在 template v-for 上设置 key 来标识整组节点。不要为了“提高性能”给所有静态元素添加 key；选择 key 的首要目的应是正确的状态归属。",
+    "source": "https://vuejs.org/guide/essentials/list.html#maintaining-state-with-key",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/vue/key.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Vue 3.5 稳定版"
+  },
+  {
+    "id": "web-interview-vue-keepalive-6aab9f24",
+    "category": "vue",
+    "topic": "核心问答",
+    "title": "怎么缓存当前的组件？缓存后怎么更新？说说你对keep-alive的理解是什么？",
+    "tags": [
+      "vue",
+      "已修订"
+    ],
+    "summary": "KeepAlive 缓存动态组件实例，切换时停用而非销毁，可保留表单和滚动相关状态。include/exclude 控制缓存范围，max 限制缓存数量并采用最近最少使用淘汰。",
+    "detail": "缓存组件使用 onActivated/onDeactivated 管理需要暂停的订阅或轮询。重新激活时根据数据时效决定是否刷新，不能把实例仍存在等同于数据仍最新。\n\n路由缓存应通过 RouterView 插槽组织动态组件，并选择明确的组件身份。缓存太多包含大型列表或画布的页面会持续占用内存，需测量并设置上限。",
+    "source": "https://vuejs.org/guide/built-ins/keep-alive.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/vue/keepalive.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Vue 3.5 稳定版"
+  },
+  {
+    "id": "web-interview-vue-modifier-e6ecbb32",
+    "category": "vue",
+    "topic": "核心问答",
+    "title": "Vue常用的修饰符有哪些？有什么应用场景？",
+    "tags": [
+      "vue",
+      "已修订"
+    ],
+    "summary": "事件修饰符表达阻止默认行为、阻止传播、一次监听等意图；v-model 修饰符处理输入转换。修饰符的顺序可能改变实际生成的行为。",
+    "detail": "例如 `@submit.prevent` 阻止表单默认提交，`@click.stop` 阻止冒泡，`.self` 限制事件目标。不要组合 `.passive` 和 `.prevent`，被动监听器不能取消默认行为。\n\n`.trim` 处理首尾空白，`.number` 尝试数值转换但不保证输入始终是有效数字。键盘处理使用语义按键名，不再使用旧 keyCode 修饰方式；组件原生事件边界通过 emits 与属性透传管理。",
+    "source": "https://vuejs.org/guide/essentials/event-handling.html#event-modifiers",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/vue/modifier.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Vue 3.5 稳定版"
+  },
+  {
+    "id": "web-interview-vue-directive-ba417f3d",
+    "category": "vue",
+    "topic": "核心问答",
+    "title": "你有写过自定义指令吗？自定义指令的应用场景有哪些？",
+    "tags": [
+      "vue",
+      "已修订"
+    ],
+    "summary": "自定义指令适合复用底层 DOM 行为，例如聚焦、测量和元素观察；涉及复杂 UI 与状态时优先组件或组合式函数。Vue 3 指令使用 mounted、updated、unmounted 等钩子。",
+    "detail": "```ts\nconst vFocus = {\n  mounted(el: HTMLInputElement) { el.focus() }\n}\n```\n\n需要注册观察器或事件时，把资源与元素绑定，并在 unmounted 中释放。updated 不应无条件修改触发自身的响应式数据。复制文本应调用符合安全上下文和用户激活要求的 Clipboard API，并处理拒绝；不要依赖旧 execCommand 作为主要实现。",
+    "source": "https://vuejs.org/guide/reusability/custom-directives.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/vue/directive.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Vue 3.5 稳定版"
+  },
+  {
+    "id": "web-interview-vue-filter-968c1972",
+    "category": "vue",
+    "topic": "核心问答",
+    "title": "Vue 3 如何格式化金额、日期和展示文本？",
+    "tags": [
+      "vue",
+      "已修订"
+    ],
+    "summary": "Vue 3 的展示格式化使用普通函数、计算属性或组件完成。数字、货币和日期优先考虑 Intl，以便明确地区、币种和时区。",
+    "detail": "```ts\nconst currency = new Intl.NumberFormat(\"zh-CN\", {\n  style: \"currency\", currency: \"CNY\"\n})\nconst formatPrice = (value: number) => currency.format(value)\n```\n\n模板直接调用 formatPrice(price)；昂贵且依赖固定响应式输入的结果可以放进 computed。格式化不要改变用于计算的原始数值。SSR 和浏览器应采用一致的 locale/timeZone，否则可能出现 hydration 文本差异。",
+    "source": "https://v3-migration.vuejs.org/breaking-changes/filters.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/vue/filter.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Vue 3.5 稳定版"
+  },
+  {
+    "id": "web-interview-vue-vnode-4223b1b7",
+    "category": "vue",
+    "topic": "核心问答",
+    "title": "什么是虚拟DOM？如何实现一个虚拟DOM？说说你的思路",
+    "tags": [
+      "vue",
+      "已修订"
+    ],
+    "summary": "虚拟 DOM 用对象描述元素、属性和子节点，渲染器根据描述创建或更新真实界面。它是一种组织更新的机制，不保证任何场景都比手写 DOM 操作更快。",
+    "detail": "可以用 h 创建 Vue VNode，例如 `h(\"button\", { onClick: save }, \"保存\")`。框架还要处理组件、事件、命名空间、卸载和状态身份，教学版 diff 并不等同于生产渲染器。\n\nVue 模板编译可以标记动态区域并复用静态节点，从而减少运行时比较。大量节点仍可能昂贵，应先减少实际渲染量和无效更新。",
+    "source": "https://vuejs.org/guide/extras/rendering-mechanism.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/vue/vnode.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Vue 3.5 稳定版"
+  },
+  {
+    "id": "web-interview-vue-diff-03f48b60",
+    "category": "vue",
+    "topic": "核心问答",
+    "title": "你了解vue的diff算法吗？说说看",
+    "tags": [
+      "vue",
+      "已修订"
+    ],
+    "summary": "Vue 3 结合编译信息和运行时比较更新节点。带 key 的子节点更新会处理共同前后缀、建立新节点索引，并在需要移动时利用最长递增子序列减少移动。",
+    "detail": "不要用 Vue 2 的双端比较源码直接解释 Vue 3。静态提升、patch flags 和 block tree 等编译信息可以让运行时跳过不需要检查的部分。\n\n正确性依赖节点类型和稳定身份；重复 key 会破坏预期。减少 DOM 移动不等于完全消除渲染成本，组件计算、布局和图片解码也需要单独测量。",
+    "source": "https://vuejs.org/guide/extras/rendering-mechanism.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/vue/diff.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Vue 3.5 稳定版"
+  },
+  {
+    "id": "web-interview-vue-axios-4a7f9168",
+    "category": "vue",
+    "topic": "核心问答",
+    "title": "Vue项目中有封装过axios吗？主要是封装哪方面的？",
+    "tags": [
+      "vue",
+      "已修订"
+    ],
+    "summary": "请求层适合统一基础地址、认证、超时、错误规范和请求取消；业务组件负责具体的加载、空结果和交互状态。封装不应吞掉错误或把所有接口变成同一种返回语义。",
+    "detail": "为每次调用传递 AbortSignal，切换页面时取消无用请求，并防止过期响应覆盖当前状态。401 刷新凭证要串行协调，避免并发请求触发刷新风暴。\n\n重试只对可重试错误和幂等操作启用，创建任务需要服务端幂等键。上传、下载、流式响应和普通 JSON 请求应保留各自能力，而不是被统一拦截器强制转换。",
+    "source": "https://axios-http.com/docs/interceptors",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/vue/axios.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Vue 3.5 稳定版"
+  },
+  {
+    "id": "web-interview-vue-axioscode-cc57ec69",
+    "category": "vue",
+    "topic": "核心问答",
+    "title": "Axios 的拦截器、适配器与取消机制如何协作？",
+    "tags": [
+      "vue",
+      "已修订"
+    ],
+    "summary": "Axios 把配置合并、拦截器链、数据转换与传输适配器分开。浏览器和 Node.js 可使用不同适配器，具体能力取决于版本、运行环境与配置。",
+    "detail": "请求拦截器可添加应用凭证，响应拦截器可映射错误，但应保留 status、响应体和取消原因。不要把业务失败、网络断开和用户取消都显示成同一个 toast。\n\n现代代码使用 AbortController 的 signal 取消请求；旧 CancelToken 已被弃用。底层 adapter 选择不是永久固定为“浏览器 XHR、Node http”，应按当前 Axios 版本核实 Fetch 等适配器支持。",
+    "source": "https://axios-http.com/docs/cancellation",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/vue/axiosCode.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Vue 3.5 稳定版"
+  },
+  {
+    "id": "web-interview-vue-ssr-b0731cd5",
+    "category": "vue",
+    "topic": "核心问答",
+    "title": "SSR解决了什么问题？有做过SSR吗？你是怎么做的？",
+    "tags": [
+      "vue",
+      "已修订"
+    ],
+    "summary": "SSR 在服务端生成 HTML，浏览器再进行 hydration，使页面可交互。它可以改善内容交付和索引，但会增加服务器执行、状态隔离及 hydration 一致性的复杂度。",
+    "detail": "Vue 3 使用 @vue/server-renderer；实际产品可采用提供路由、数据获取和构建集成的 SSR 框架。每个请求创建独立应用与 store，不能跨用户共享可变状态。\n\n时间、随机数、浏览器专属 API 和不同地区格式都可能造成客户端与服务端不一致。传输状态必须安全序列化，客户端才能访问的功能放到挂载后。",
+    "source": "https://vuejs.org/guide/scaling-up/ssr.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/vue/ssr.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Vue 3.5 稳定版"
+  },
+  {
+    "id": "web-interview-vue-structure-ae686bd0",
+    "category": "vue",
+    "topic": "核心问答",
+    "title": "说下你的vue项目的目录结构，如果是大型项目你该怎么划分结构和划分组件呢？",
+    "tags": [
+      "vue",
+      "已修订"
+    ],
+    "summary": "目录应围绕业务边界和依赖方向组织，公共 UI、业务功能、请求层与状态层职责清楚即可。目录层级越多不代表架构越好。",
+    "detail": "例如 features/chat 放会话页面、消息模型和局部组合式函数，components/ui 放跨业务基础组件，services 放网络适配。只有重复且稳定的能力才提取到 shared。\n\n组件拆分以独立职责、复用和更新边界为依据，避免把每个 div 都变成文件。大型团队明确公共入口和禁止循环依赖的规则；测试与功能就近组织，便于变更时一起维护。",
+    "source": "https://vuejs.org/guide/reusability/composables.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/vue/structure.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Vue 3.5 稳定版"
+  },
+  {
+    "id": "web-interview-vue-permission-fb026d22",
+    "category": "vue",
+    "topic": "核心问答",
+    "title": "vue要做权限管理该怎么做？如果控制到按钮级别的权限怎么做？",
+    "tags": [
+      "vue",
+      "已修订"
+    ],
+    "summary": "前端权限控制决定页面、菜单和按钮是否可见；真正的数据访问与操作授权必须在服务端执行。用户能够修改浏览器代码，因此隐藏按钮不构成安全边界。",
+    "detail": "路由守卫等待身份恢复后再判断，避免刷新时误跳登录。按钮权限基于当前用户、资源和动作，不应只信任角色名称。服务端对每次请求重新检查资源归属。\n\n权限变化或登出时清理缓存数据；区分未登录、无权限和资源不存在。动态路由只解决导航组织，不能防止绕过 UI 直接调用接口。",
+    "source": "https://router.vuejs.org/guide/advanced/navigation-guards.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/vue/permission.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Vue 3.5 稳定版"
+  },
+  {
+    "id": "web-interview-vue-error-e8289fcc",
+    "category": "vue",
+    "topic": "核心问答",
+    "title": "你是怎么处理vue项目中的错误的？",
+    "tags": [
+      "vue",
+      "已修订"
+    ],
+    "summary": "Vue 使用 app.config.errorHandler 处理应用内传播的异常，组件可用 onErrorCaptured 建立局部边界。网络、资源加载和组件外异步任务仍需在各自边界处理。",
+    "detail": "错误反馈应区分可重试失败、权限问题和程序异常，并为用户保留可恢复路径。监控记录版本、路由、错误堆栈和请求关联 ID，避免上传令牌或完整敏感内容。\n\nonErrorCaptured 返回 false 可阻止错误继续传播，但必须显示明确的降级 UI；不要在错误边界里继续渲染必然抛错的组件。服务端错误也不能只靠浏览器监听捕获。",
+    "source": "https://vuejs.org/api/composition-api-lifecycle.html#onerrorcaptured",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/vue/error.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Vue 3.5 稳定版"
+  },
+  {
+    "id": "web-interview-vue3-proxy-2607a692",
+    "category": "vue",
+    "topic": "核心问答",
+    "title": "Vue 3 的 Proxy 响应式有哪些能力与边界？",
+    "tags": [
+      "vue",
+      "已修订"
+    ],
+    "summary": "Proxy 能拦截属性读取、写入、删除和遍历等操作，Vue 3 用它建立对象的依赖追踪；ref 仍通过 value 访问器管理独立值。Proxy 不是“自动让任意变量响应式”。",
+    "detail": "修改代理才能触发对应追踪，直接修改原始对象可能绕过更新。基本类型属性解构为普通值后不再连接原对象；使用 toRef/toRefs 或 getter 保持关系。\n\n代理与原对象身份不同，第三方类实例、DOM 等不宜盲目深度代理。大量只读数据可采用 shallowRef 并通过替换整体触发更新，减少深层访问成本。",
+    "source": "https://vuejs.org/guide/extras/reactivity-in-depth.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/vue3/proxy.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Vue 3.5 稳定版"
+  },
+  {
+    "id": "web-interview-vue3-composition-be51810b",
+    "category": "vue",
+    "topic": "核心问答",
+    "title": "Composition API 与 Options API 如何选择？",
+    "tags": [
+      "vue",
+      "已修订"
+    ],
+    "summary": "Composition API 按业务逻辑组合响应式状态、副作用和清理；Options API 按 data、methods、computed 等选项组织。两者都是 Vue 3 支持的写法。",
+    "detail": "组合式函数可以显式接收参数并返回状态，来源比 mixin 的隐式属性合并更清楚，也更便于类型推导。返回多个 ref 能让调用者解构使用，而不丢失状态连接。\n\n不要把所有逻辑搬进一个巨大 setup。按生命周期与业务职责拆分，并在对应作用域清理资源。抽取组合式函数不必天然创建全局单例。",
+    "source": "https://vuejs.org/guide/extras/composition-api-faq.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/vue3/composition.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Vue 3.5 稳定版"
+  },
+  {
+    "id": "web-interview-vue3-treeshaking-2f88dc54",
+    "category": "vue",
+    "topic": "核心问答",
+    "title": "Vue 项目如何真正利用 Tree Shaking？",
+    "tags": [
+      "vue",
+      "已修订"
+    ],
+    "summary": "Vue 3 的许多能力通过 ESM 导出，构建器可以移除未使用且无副作用的代码。实际产物还取决于导入方式、依赖包格式和构建配置。",
+    "detail": "按需导入 API 不代表所有依赖都一定被裁剪。全局注册插件、样式导入和 polyfill 有副作用，不能为了体积盲目标成可删除。\n\n查看生产构建分析报告，区分未使用代码消除与动态 import 的按需加载。前者减少总产物，后者主要改变下载和执行时机；两者可配合。",
+    "source": "https://vuejs.org/guide/best-practices/performance.html#bundle-size-and-tree-shaking",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/vue3/treeshaking.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Vue 3.5 稳定版"
+  },
+  {
+    "id": "web-interview-vue3-modal-component-6b0842ff",
+    "category": "vue",
+    "topic": "核心问答",
+    "title": "Vue 3 如何设计可访问的 Modal 组件？",
+    "tags": [
+      "vue",
+      "已修订"
+    ],
+    "summary": "Modal 不只是一个遮罩层，还要管理焦点、键盘关闭、背景交互和滚动。Vue 可以用 Teleport 调整渲染位置，状态仍由组件树控制。",
+    "detail": "优先使用经过验证的无障碍组件或原生 dialog 能力；打开时聚焦合理位置，关闭后把焦点还给触发元素，并处理嵌套弹层。标题应与对话框建立可访问关系。\n\nTeleport 只改变 DOM 位置，不自动实现焦点陷阱、背景 inert、Escape 行为或权限检查。异步提交时处理重复点击和失败恢复，移动端同时测试软键盘与可视高度。",
+    "source": "https://vuejs.org/guide/built-ins/teleport.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/vue3/modal_component.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Vue 3.5 稳定版"
+  },
+  {
+    "id": "web-interview-react-react-7bf9c58a",
+    "category": "react",
+    "topic": "核心问答",
+    "title": "说说对React的理解？有哪些特性？",
+    "tags": [
+      "react",
+      "已修订"
+    ],
+    "summary": "React 通过组件描述界面，根据状态计算渲染结果，再把必要变更提交给宿主环境。组件、单向数据流和声明式更新让复杂界面的状态归属更明确。",
+    "detail": "新代码通常使用函数组件和 Hooks；类组件仍可用于维护已有系统和错误边界。浏览器应用使用 createRoot，服务端 HTML 接管使用 hydrateRoot。\n\nReact 本身不是完整应用框架，不自动提供路由、数据缓存或服务器执行环境。函数组件的渲染应保持纯粹，网络连接等外部同步交给 Effect，用户操作交给事件或 Action。",
+    "source": "https://react.dev/learn",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/React/React.md",
+    "reviewedAt": "2026-12-08",
+    "version": "React 19.3"
+  },
+  {
+    "id": "web-interview-react-real-dom-virtual-dom-1fd3a023",
+    "category": "react",
+    "topic": "核心问答",
+    "title": "说说 Real DOM和 Virtual DOM 的区别？优缺点？",
+    "tags": [
+      "react",
+      "已修订"
+    ],
+    "summary": "DOM 是浏览器实际维护的文档节点；React 元素描述要显示什么，由协调和提交过程更新宿主节点。中间描述带来可组合的开发模型，不保证比精确的手写 DOM 更新更快。",
+    "detail": "同一状态更新可能导致组件函数执行但没有 DOM 变化。渲染阶段还可能被重新开始，因此不要在其中写全局变量或发请求。\n\n讨论性能应分别测量组件计算、提交、布局和绘制。大型列表要减少可见节点之外的工作；只把数据包成“虚拟 DOM”不会自动解决主线程阻塞。",
+    "source": "https://react.dev/learn/render-and-commit",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/React/Real%20DOM_Virtual%20DOM.md",
+    "reviewedAt": "2026-12-08",
+    "version": "React 19.3"
+  },
+  {
+    "id": "web-interview-react-life-cycle-7f9b9eb9",
+    "category": "react",
+    "topic": "核心问答",
+    "title": "React 的渲染、提交与 Effect 生命周期如何区分？",
+    "tags": [
+      "react",
+      "已修订"
+    ],
+    "summary": "React 区分渲染与提交。函数组件用 Effect 表达与外部系统的同步，而不是把类组件的每个生命周期机械映射成一个 Hook。",
+    "detail": "类组件仍支持 componentDidMount、componentDidUpdate、componentWillUnmount；构造函数接收 props 时应先 super(props) 再访问 this。新增逻辑优先函数组件，不再使用不安全的旧渲染前生命周期。\n\nEffect 依赖变化时先清理旧同步，再建立新同步，卸载也要清理。开发 Strict Mode 的额外检查不意味着生产环境所有 Effect 都运行两次。读取布局并阻止闪烁时考虑 useLayoutEffect，同时注意其阻塞绘制的成本。",
+    "source": "https://react.dev/learn/lifecycle-of-reactive-effects",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/React/life%20cycle.md",
+    "reviewedAt": "2026-12-08",
+    "version": "React 19.3"
+  },
+  {
+    "id": "web-interview-react-state-props-67c742cd",
+    "category": "react",
+    "topic": "核心问答",
+    "title": "state 和 props有什么区别？",
+    "tags": [
+      "react",
+      "已修订"
+    ],
+    "summary": "props 是父级传入的只读输入，state 是组件持有并通过更新函数请求改变的数据。二者都参与本次渲染快照，不应直接修改对象后期待 React 自动察觉。",
+    "detail": "状态应该放在需要协调它的最近公共祖先，能从 props/state 推导的数据直接计算。父级更新 props 后，不要默认用 Effect 再复制成另一份 state。\n\n对数组和对象做不可变更新；更新依赖旧值时使用函数更新。需要跨渲染保存但不驱动 UI 的可变值可放 ref，不能用 ref 替代应当触发界面更新的 state。",
+    "source": "https://react.dev/learn/state-as-a-snapshot",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/React/state_props.md",
+    "reviewedAt": "2026-12-08",
+    "version": "React 19.3"
+  },
+  {
+    "id": "web-interview-react-setstate-e0cebb26",
+    "category": "react",
+    "topic": "核心问答",
+    "title": "说说 React中的setState执行机制",
+    "tags": [
+      "react",
+      "已修订"
+    ],
+    "summary": "状态更新会进入队列，当前事件闭包仍看到本次渲染的快照。现代 createRoot 下，React 会对 Promise、定时器和原生事件等来源的更新进行自动批处理。",
+    "detail": "```tsx\nsetCount(c => c + 1)\nsetCount(c => c + 1)\n// 两个更新按队列依次计算，通常一次提交得到 +2\n```\n\n不要再背“定时器里 setState 同步”的旧结论。类组件 setState 合并顶层字段，useState setter 替换该状态值；两者语义不同。flushSync 是与外部同步集成时的少数逃生口，滥用会损害调度和性能。",
+    "source": "https://react.dev/blog/2022/03/08/react-18-upgrade-guide#automatic-batching",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/React/setState.md",
+    "reviewedAt": "2026-12-08",
+    "version": "React 19.3"
+  },
+  {
+    "id": "web-interview-react-syntheticevent-76cd1c1e",
+    "category": "react",
+    "topic": "核心问答",
+    "title": "说说React的事件机制？",
+    "tags": [
+      "react",
+      "已修订"
+    ],
+    "summary": "React 事件对象提供统一的事件接口，现代 React DOM 主要在根容器进行事件委托，同时有少数特殊事件处理。不能再概括为所有事件都绑定 document。",
+    "detail": "React DOM 已不再通过旧式事件池复用事件对象；通常不需要 persist。preventDefault 阻止默认行为，stopPropagation 阻止传播，两者用途不同。\n\n处理函数直接作为 prop 传入，例如 onClick={handleSave}，不要在渲染时写成 onClick={handleSave()}。处理函数读取当前渲染闭包；异步延迟后如需最新状态，要设计函数更新或明确的状态读取边界。Portal 的事件仍按 React 树传播。",
+    "source": "https://react.dev/reference/react-dom/components/common#react-event-object",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/React/SyntheticEvent.md",
+    "reviewedAt": "2026-12-08",
+    "version": "React 19.3"
+  },
+  {
+    "id": "web-interview-react-building-components-a86eb65f",
+    "category": "react",
+    "topic": "核心问答",
+    "title": "现代 React 如何定义和复用组件？",
+    "tags": [
+      "react",
+      "已修订"
+    ],
+    "summary": "现代 React 组件主要使用返回 JSX 的函数与 Hooks 组织状态和行为。类组件仍受支持，但函数组件不会被编译成 React.createClass。",
+    "detail": "```tsx\nfunction Greeting({ name }: { name: string }) {\n  return <p>你好，{name}</p>\n}\n```\n\n组件名首字母大写。不要在父组件渲染函数里定义新的组件类型，否则父级每次执行都可能让子组件身份变化并重置状态。复用 UI 用组件组合，复用状态逻辑用自定义 Hook；HOC 仍可使用，但不必为普通功能引入多层包装。",
+    "source": "https://react.dev/learn/your-first-component",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/React/Building%20components.md",
+    "reviewedAt": "2026-12-08",
+    "version": "React 19.3"
+  },
+  {
+    "id": "web-interview-react-communication-673fec5a",
+    "category": "react",
+    "topic": "核心问答",
+    "title": "React中组件之间如何通信？",
+    "tags": [
+      "react",
+      "已修订"
+    ],
+    "summary": "父子之间通过 props 和回调通信；兄弟组件把共享状态提升；较深的树可用 Context 传递依赖；复杂共享状态可采用外部 store。选择应围绕状态所有权和更新范围。",
+    "detail": "Context 本身不是带选择器的万能状态库。Provider 的 value 改变会影响消费者，频繁状态可以拆分上下文或使用支持局部订阅的 store。\n\n服务器数据还涉及缓存、失效和并发请求，不必都复制进全局 store。事件总线适合明确的跨系统事件，但要清理订阅并避免形成难以追踪的隐式数据流。",
+    "source": "https://react.dev/learn/passing-data-deeply-with-context",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/React/communication.md",
+    "reviewedAt": "2026-12-08",
+    "version": "React 19.3"
+  },
+  {
+    "id": "web-interview-react-react-refs-3491a86e",
+    "category": "react",
+    "topic": "核心问答",
+    "title": "说说对React refs 的理解？应用场景？",
+    "tags": [
+      "react",
+      "已修订"
+    ],
+    "summary": "ref 保存不参与渲染计算的可变引用，常用于聚焦、测量和连接外部系统。修改 ref.current 不会触发渲染；需要显示在 UI 上的变化通常应使用 state。",
+    "detail": "React 19 函数组件可以接收 ref prop。useImperativeHandle 可限制父级能调用的方法，不必暴露完整内部 DOM 或业务状态。\n\n回调 ref 可以返回清理函数以释放观察器等资源；使用花括号明确返回意图，避免赋值表达式误返回节点。不要在渲染期间读取或写入影响结果的 ref，也不再使用字符串 ref。",
+    "source": "https://react.dev/reference/react-dom/components/common#ref-callback",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/React/React%20refs.md",
+    "reviewedAt": "2026-12-08",
+    "version": "React 19.3"
+  },
+  {
+    "id": "web-interview-react-controlled-uncontrolled-6e0e8be6",
+    "category": "react",
+    "topic": "核心问答",
+    "title": "说说对受控组件和非受控组件的理解？应用场景？",
+    "tags": [
+      "react",
+      "已修订"
+    ],
+    "summary": "受控输入的值由 React state 提供，非受控输入把当前值保存在 DOM 中，通过 FormData 或 ref 读取。二者适合不同的数据同步需求。",
+    "detail": "```tsx\n<input value={name} onChange={e => setName(e.target.value)} />\n<input name=\"nickname\" defaultValue=\"Ada\" />\n```\n\n受控文本值应保持字符串，避免从 undefined 切换成字符串。输入时同步更新对应状态；复杂派生界面可以延迟更新，但不能让输入本身滞后。React Actions 可管理提交状态，不意味着所有输入都必须变成受控组件。",
+    "source": "https://react.dev/reference/react-dom/components/input",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/React/controlled_Uncontrolled.md",
+    "reviewedAt": "2026-12-08",
+    "version": "React 19.3"
+  },
+  {
+    "id": "web-interview-react-high-order-components-28810f5f",
+    "category": "react",
+    "topic": "核心问答",
+    "title": "说说对高阶组件的理解？应用场景?",
+    "tags": [
+      "react",
+      "已修订"
+    ],
+    "summary": "高阶组件接收组件并返回增强组件，可以注入能力或连接外部系统。它仍是有效的组合手段，但自定义 Hook 往往更适合复用状态逻辑。",
+    "detail": "HOC 不应修改传入组件，需透传无关 props，并清楚处理 ref、displayName 和静态属性。包装组件应在渲染之外创建，避免反复生成新类型。\n\n对于鉴权 UI，HOC 只能决定是否显示内容，服务端仍必须校验权限。多层包装导致难调试时，优先考虑显式组件组合或 Hook，而不是继续隐藏依赖。",
+    "source": "https://react.dev/learn/reusing-logic-with-custom-hooks",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/React/High%20order%20components.md",
+    "reviewedAt": "2026-12-08",
+    "version": "React 19.3"
+  },
+  {
+    "id": "web-interview-react-react-hooks-583deffb",
+    "category": "react",
+    "topic": "核心问答",
+    "title": "说说对React Hooks的理解？解决了什么问题？",
+    "tags": [
+      "react",
+      "已修订"
+    ],
+    "summary": "Hooks 让函数组件使用状态、上下文、ref 和外部同步能力。普通 Hooks 必须在组件或自定义 Hook 顶层按稳定顺序调用。",
+    "detail": "自定义 Hook 复用逻辑但不自动共享同一份状态，每次调用通常有独立状态。useEffect 应同步外部系统，派生值直接在渲染中计算。\n\nuse 是一个有特殊调用规则的 API，可以出现在条件或循环中，但不能把其规则推广到 useState/useEffect。使用官方 lint 规则检查依赖和调用位置，避免通过关闭规则掩盖旧闭包问题。",
+    "source": "https://react.dev/reference/rules/rules-of-hooks",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/React/React%20Hooks.md",
+    "reviewedAt": "2026-12-08",
+    "version": "React 19.3"
+  },
+  {
+    "id": "web-interview-react-import-css-f233a1bb",
+    "category": "react",
+    "topic": "核心问答",
+    "title": "说说react中引入css的方式有哪几种？区别？",
+    "tags": [
+      "react",
+      "已修订"
+    ],
+    "summary": "React 可以配合普通 CSS、CSS Modules、工具类或 CSS-in-JS；选择主要取决于样式隔离、动态主题、构建方式和运行时成本。React 本身不要求特定样式库。",
+    "detail": "CSS Modules 在构建时生成局部类名；工具类适合由设计 token 约束的组合；内联 style 适合少量动态值，但不能直接写媒体查询和伪类。\n\n主题可用 CSS 自定义属性管理。SSR 场景要检查样式注入顺序和 hydration 一致性；不要在渲染期间不断创建插入 style 的副作用。",
+    "source": "https://react.dev/learn#adding-styles",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/React/import%20css.md",
+    "reviewedAt": "2026-12-08",
+    "version": "React 19.3"
+  },
+  {
+    "id": "web-interview-react-animation-5a79038c",
+    "category": "react",
+    "topic": "核心问答",
+    "title": "React 如何实现进入、退出与页面过渡动画？",
+    "tags": [
+      "react",
+      "已修订"
+    ],
+    "summary": "先区分元素自身属性动画与组件进入、退出、共享元素过渡。简单交互可用 CSS，复杂编排可用动画库，React 19.3 也提供 ViewTransition 集成。",
+    "detail": "退出动画需要协调元素移除时机。React ViewTransition 用于被标记为 Transition 的更新，不是给所有同步状态更新自动加动画。\n\n优先动画 transform/opacity，并测量实际布局与合成成本。遵守 prefers-reduced-motion，避免只用动画传递关键状态。第三方库应确认 React 19 兼容性，不要继续依赖已移除的 findDOMNode。",
+    "source": "https://react.dev/blog/2026/09/09/react-19-3",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/React/animation.md",
+    "reviewedAt": "2026-12-08",
+    "version": "React 19.3"
+  },
+  {
+    "id": "web-interview-react-redux-e288e093",
+    "category": "react",
+    "topic": "核心问答",
+    "title": "说说你对Redux的理解？其工作原理？",
+    "tags": [
+      "react",
+      "已修订"
+    ],
+    "summary": "Redux 通过 store、action 和 reducer 描述可预测状态更新。现代项目通常使用 Redux Toolkit 的 configureStore/createSlice，并通过 React Redux 的 Hooks 订阅与派发。",
+    "detail": "createSlice 内的“修改式”写法由 Immer 转换为不可变更新，不等于可以随处修改 store。reducer 应保持纯粹，不执行网络请求或读取不确定的外部状态。\n\n服务器缓存可以使用 RTK Query；局部输入状态不必进入 Redux。选择 store 结构时按业务实体和访问模式组织，避免把每次 token 流更新广播到整个组件树。",
+    "source": "https://redux.js.org/introduction/why-rtk-is-redux-today",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/React/redux.md",
+    "reviewedAt": "2026-12-08",
+    "version": "React 19.3"
+  },
+  {
+    "id": "web-interview-react-redux-middleware-c1fa30da",
+    "category": "react",
+    "topic": "核心问答",
+    "title": "说说对Redux中间件的理解？常用的中间件有哪些？实现原理？",
+    "tags": [
+      "react",
+      "已修订"
+    ],
+    "summary": "Redux 中间件包裹 dispatch，适合异步任务、日志与副作用协调；reducer 仍只计算状态。Redux Toolkit 默认包含 thunk，并提供 listener middleware 和 RTK Query 等工具。",
+    "detail": "中间件形式是 `store => next => action => result`。需要把普通 action 传给 next，否则后续中间件和 reducer 收不到更新。\n\n异步任务要处理取消、重复请求和过期结果。不要默认把 token、密码或完整聊天内容打印到日志。已有项目使用 Saga 等并非自动过时，但新需求应先选择能完成任务的较简单机制。",
+    "source": "https://redux.js.org/usage/side-effects-approaches",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/React/Redux%20Middleware.md",
+    "reviewedAt": "2026-12-08",
+    "version": "React 19.3"
+  },
+  {
+    "id": "web-interview-react-react-router-39cc228e",
+    "category": "react",
+    "topic": "核心问答",
+    "title": "说说你对React Router的理解？常用的Router组件有哪些？",
+    "tags": [
+      "react",
+      "已修订"
+    ],
+    "summary": "React Router 将 URL 与界面、数据加载和导航状态关联。当前提供 Declarative、Data、Framework 三种递增能力的使用模式，不能与 Browser/Hash 的 URL 存储方式混为一谈。",
+    "detail": "声明式模式使用 Routes/Route、element、Navigate 和 useNavigate；不再以 Switch/Redirect/exact 作为新项目示例。Data 模式增加 loader/action、错误边界和导航 pending 状态。\n\nFramework 模式进一步集成构建与渲染能力。根据应用需要选择，普通 Vite SPA 不必为了客户端导航直接引入服务器运行时。路由参数和 loader 请求仍需验证权限与取消竞态。",
+    "source": "https://reactrouter.com/start/modes",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/React/React%20Router.md",
+    "reviewedAt": "2026-12-08",
+    "version": "React 19.3"
+  },
+  {
+    "id": "web-interview-react-react-router-model-2a6485ab",
+    "category": "react",
+    "topic": "核心问答",
+    "title": "Browser、Hash、Memory 路由有什么区别？",
+    "tags": [
+      "react",
+      "已修订"
+    ],
+    "summary": "Browser 路由使用 History API，URL 更自然但服务端需要支持深层路径；Hash 路由把位置放在片段中，片段不随 HTTP 请求发送。Memory 路由适合测试和非地址栏环境。",
+    "detail": "history.pushState/replaceState 不会自动触发 popstate，浏览器前进后退才产生对应导航事件，路由库负责统一订阅。\n\n部署时区分页面回退与资源 404。Data/Framework 模式描述的是路由能力，而 Browser/Hash 描述位置来源，两种分类不是同一个维度。使用链接元素保留打开新标签页和键盘操作的原生行为。",
+    "source": "https://reactrouter.com/api/declarative-routers/BrowserRouter",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/React/React%20Router%20model.md",
+    "reviewedAt": "2026-12-08",
+    "version": "React 19.3"
+  },
+  {
+    "id": "web-interview-react-immutable-032c666e",
+    "category": "react",
+    "topic": "核心问答",
+    "title": "React 为什么需要不可变更新？一定要深拷贝吗？",
+    "tags": [
+      "react",
+      "已修订"
+    ],
+    "summary": "不可变更新是创建变更路径上的新引用，保留未变部分的引用，便于状态追踪和比较。它不要求每次深拷贝所有数据，也不要求安装 Immutable.js。",
+    "detail": "```ts\nsetItems(items => items.map(item =>\n  item.id === id ? { ...item, title } : item\n))\n```\n\n复杂嵌套状态可用 Immer 简化更新，但要理解草稿仅在对应作用域有效。状态归一化通常比不断深拷贝更直接。Immutable.js 仍可用于既有项目，需权衡转换成本、调试体验和团队约定。",
+    "source": "https://react.dev/learn/updating-objects-in-state",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/React/immutable.md",
+    "reviewedAt": "2026-12-08",
+    "version": "React 19.3"
+  },
+  {
+    "id": "web-interview-react-diff-ed3f26d7",
+    "category": "react",
+    "topic": "核心问答",
+    "title": "说说React diff的原理是什么？",
+    "tags": [
+      "react",
+      "已修订"
+    ],
+    "summary": "React 根据元素类型、位置和 key 判断节点身份，再协调子树并提交必要更新。这是面向 UI 的启发式过程，不是求任意两棵树的最小编辑距离。",
+    "detail": "同一位置的组件类型变化会重置对应子树；同级列表的稳定 key 帮助状态跟随数据。渲染函数重新执行不代表所有真实 DOM 都重建。\n\n性能与状态正确性相关但不同：随机 key 即使看似消除状态问题，也会不断卸载重建。优化前先测量 render 和 commit，避免把所有慢问题都归因于 diff。",
+    "source": "https://react.dev/learn/preserving-and-resetting-state",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/React/diff.md",
+    "reviewedAt": "2026-12-08",
+    "version": "React 19.3"
+  },
+  {
+    "id": "web-interview-react-fiber-a0492afa",
+    "category": "react",
+    "topic": "核心问答",
+    "title": "说说对Fiber架构的理解？解决了什么问题？",
+    "tags": [
+      "react",
+      "已修订"
+    ],
+    "summary": "Fiber 是 React 用来组织组件工作与状态的内部结构，让渲染工作能够按优先级调度、暂停和重新开始。它不等于直接使用浏览器 requestIdleCallback。",
+    "detail": "并发渲染可以放弃尚未提交的结果，因此渲染必须纯粹；提交 DOM 变化的阶段仍要求保持一致性。Transition 可标记非紧急更新，让输入等紧急交互优先。\n\n不要把内部 lane 或 Scheduler 实现当稳定公共 API。实际项目使用 startTransition/useTransition/useDeferredValue 等能力，并用 Profiler 验证效果；异步渲染也不会自动把 CPU 密集代码搬到 Worker。",
+    "source": "https://react.dev/blog/2022/03/29/react-v18#what-is-concurrent-react",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/React/Fiber.md",
+    "reviewedAt": "2026-12-08",
+    "version": "React 19.3"
+  },
+  {
+    "id": "web-interview-react-jsx-to-dom-76b12282",
+    "category": "react",
+    "topic": "核心问答",
+    "title": "说说React Jsx转换成真实DOM过程？",
+    "tags": [
+      "react",
+      "已修订"
+    ],
+    "summary": "JSX 是语法扩展，构建工具把它转换为 React 运行时调用。现代 JSX transform 通常使用 jsx/jsxs 等入口，不要求每个文件都导入 React，也不只等同于 React.createElement。",
+    "detail": "React 根据元素描述执行组件和协调，再由 React DOM 提交宿主节点。浏览器应用使用 createRoot(container).render(element)，已有服务端 HTML 则使用 hydrateRoot。\n\nJSX 中的字符串内容默认转义，但 dangerouslySetInnerHTML、URL 和第三方渲染器仍有信任边界。编译成功只证明语法可转换，不证明业务行为或类型检查已通过。",
+    "source": "https://react.dev/blog/2024/04/25/react-19-upgrade-guide#new-jsx-transform-is-now-required",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/React/JSX%20to%20DOM.md",
+    "reviewedAt": "2026-12-08",
+    "version": "React 19.3"
+  },
+  {
+    "id": "web-interview-react-improve-performance-aa2a898f",
+    "category": "react",
+    "topic": "核心问答",
+    "title": "说说 React 性能优化的手段有哪些？",
+    "tags": [
+      "react",
+      "已修订"
+    ],
+    "summary": "先测量慢在下载、组件计算、DOM 提交还是浏览器布局。减少状态提升范围、无效 Effect 和渲染节点数量，通常比给每个函数加 useCallback 更有效。",
+    "detail": "大型列表使用窗口化，昂贵计算考虑缓存或 Worker，非紧急 UI 使用 Transition。memo 无法阻止组件自己的 state 或所消费 Context 更新。\n\nReact Compiler 能自动处理许多 memoization 场景，但需要正确配置且遵守 React 规则；它不会解决网络瀑布或所有算法瓶颈。手动 useMemo/useCallback 应有测量依据，不作为正确性机制。",
+    "source": "https://react.dev/learn/react-compiler",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/React/Improve%20performance.md",
+    "reviewedAt": "2026-12-08",
+    "version": "React 19.3"
+  },
+  {
+    "id": "web-interview-react-capture-error-75c6b74f",
+    "category": "react",
+    "topic": "核心问答",
+    "title": "说说你在React项目是如何捕获错误的？",
+    "tags": [
+      "react",
+      "已修订"
+    ],
+    "summary": "错误边界处理子树渲染相关错误并显示降级 UI；它不是所有异常的全局捕获器。事件处理、普通异步回调和服务器错误还需各自处理。",
+    "detail": "错误边界可使用类组件或可靠的封装；要提供重试或返回安全页面的操作，并避免降级 UI 再次触发同一错误。请求失败属于业务状态时应就近展示。\n\n记录错误时关联版本、路由和请求 ID，过滤敏感数据。React 根节点提供错误回调供监控集成，但不能代替用户可见的恢复流程。",
+    "source": "https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/React/capture%20error.md",
+    "reviewedAt": "2026-12-08",
+    "version": "React 19.3"
+  },
+  {
+    "id": "web-interview-react-server-side-rendering-9d11ef89",
+    "category": "react",
+    "topic": "核心问答",
+    "title": "说说React服务端渲染怎么做？原理是什么？",
+    "tags": [
+      "react",
+      "已修订"
+    ],
+    "summary": "React SSR 在服务端生成 HTML，浏览器用 hydrateRoot 接管。流式 SSR 可配合 Suspense 分批输出；Server Components 描述组件执行位置与数据边界，不等同于 SSR。",
+    "detail": "Node 环境可使用 renderToPipeableStream，支持 Web Streams 的环境可使用相应流接口。renderToString 仍存在，但不能把它当作所有现代 SSR 场景的唯一方案。\n\n保证服务端与首个客户端输出一致，避免随机数、地区时间和浏览器条件分支导致不匹配。普通 Vite SPA 不会因为写了 use server 就自动得到服务器能力；需要框架或明确的服务端集成。",
+    "source": "https://react.dev/reference/react-dom/server",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/React/server%20side%20rendering.md",
+    "reviewedAt": "2026-12-08",
+    "version": "React 19.3"
+  },
+  {
+    "id": "web-interview-javascript-data-type-fc5713a2",
+    "category": "javascript",
+    "topic": "核心问答",
+    "title": "说说JavaScript中的数据类型？存储上的差别？",
+    "tags": [
+      "javascript",
+      "已修订"
+    ],
+    "summary": "JavaScript 有 undefined、null、boolean、number、bigint、string、symbol 七种原始类型，以及 object。原始值不可变；对象可以通过引用修改其属性。",
+    "detail": "变量绑定、值和对象身份需要分开理解。不能把语言语义简单写成“原始类型一定在栈、对象一定在堆”；实际内存布局与逃逸分析由引擎决定。\n\nNumber 使用双精度浮点数，BigInt 表示任意精度整数但不能无条件与 Number 混算。typeof null 是历史遗留的 object；数组和函数也需要结合相应检测方式判断。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/JavaScript/data_type.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript 与浏览器 Web API"
+  },
+  {
+    "id": "web-interview-javascript-array-api-b20821aa",
+    "category": "javascript",
+    "topic": "核心问答",
+    "title": "数组的常用方法有哪些？",
+    "tags": [
+      "javascript",
+      "已修订"
+    ],
+    "summary": "数组方法要区分是否修改原数组、返回值和复杂度。map/filter 返回新数组，forEach 用于遍历；sort/reverse/splice 会修改原数组，slice 不会。",
+    "detail": "```js\nconst sorted = values.toSorted((a, b) => a - b)\nconst updated = values.with(0, 42)\n```\n\n现代数组还提供 toReversed/toSpliced/findLast 等方法。浅复制不会复制嵌套对象，修改新数组中共享对象仍会影响旧数据。sort 默认按字符串顺序排序，数值排序要提供比较函数；异步工作不要期待 forEach 自动等待 Promise。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/JavaScript/array_api.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript 与浏览器 Web API"
+  },
+  {
+    "id": "web-interview-javascript-string-api-84e4492d",
+    "category": "javascript",
+    "topic": "核心问答",
+    "title": "JavaScript字符串的常用方法有哪些？",
+    "tags": [
+      "javascript",
+      "已修订"
+    ],
+    "summary": "字符串不可变，trim、slice、replace 等返回新字符串。索引与 length 按 UTF-16 代码单元计数，不一定等于用户看到的字符数量。",
+    "detail": "includes/startsWith 适合直接判断，正则适合结构化匹配。replaceAll 的字符串替换与正则替换规则不同，使用正则时需注意全局标志。\n\n表情符号、组合音标可能由多个代码点组成。需要按用户可见字符截断时考虑 Intl.Segmenter，并针对目标环境检查支持；简单 split(\"\") 会拆坏代理对。处理 URL 参数使用 URLSearchParams，避免手写字符串拼接。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/JavaScript/string_api.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript 与浏览器 Web API"
+  },
+  {
+    "id": "web-interview-javascript-type-conversion-45e4cae7",
+    "category": "javascript",
+    "topic": "核心问答",
+    "title": "谈谈 JavaScript 中的类型转换机制",
+    "tags": [
+      "javascript",
+      "已修订"
+    ],
+    "summary": "隐式转换由运算符的规则决定。加号可能做字符串拼接，其他数值运算通常先转换数值；条件判断使用布尔转换，空数组和空对象都是真值。",
+    "detail": "```js\nNumber(\"\") // 0\nBoolean(\"false\") // true\n\"2\" + 1 // \"21\"\n\"2\" - 1 // 1\n```\n\n表单和环境变量应显式解析并验证范围，不能用 Boolean(value) 解析字符串 false。对象转原始值涉及 Symbol.toPrimitive/valueOf/toString。BigInt 的混算规则与 Number 不同；解析失败后用 Number.isNaN 检查，不依赖宽松转换隐藏错误。",
+    "source": "https://developer.mozilla.org/en-US/docs/Glossary/Type_coercion",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/JavaScript/type_conversion.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript 与浏览器 Web API"
+  },
+  {
+    "id": "web-interview-javascript--c81026c7",
+    "category": "javascript",
+    "topic": "核心问答",
+    "title": "== 和 ===区别，分别在什么情况使用",
+    "tags": [
+      "javascript",
+      "已修订"
+    ],
+    "summary": "=== 不做跨类型转换；== 按抽象相等规则转换后比较。应用代码通常优先严格相等，只有明确需要的规则才使用宽松比较。",
+    "detail": "NaN 不等于自身，可用 Number.isNaN；Object.is(NaN, NaN) 为 true，且区分 +0/-0。Map/Set 的键比较采用 SameValueZero，与 Object.is 又有细微差别。\n\n对象比较看身份，不逐字段比较。`value == null` 可以同时匹配 null 和 undefined，但应是明确约定，不能推广成所有输入都用 == 来“自动兼容”。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Equality_comparisons_and_sameness",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/JavaScript/%3D%3D%20_%3D%3D%3D.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript 与浏览器 Web API"
+  },
+  {
+    "id": "web-interview-javascript-copy-a342c3d9",
+    "category": "javascript",
+    "topic": "核心问答",
+    "title": "深拷贝浅拷贝的区别？如何实现一个深拷贝？",
+    "tags": [
+      "javascript",
+      "已修订"
+    ],
+    "summary": "浅拷贝只复制第一层属性，嵌套对象仍共享身份。深拷贝需要按数据类型和语义选择方案，不能把 JSON 序列化当成通用复制算法。",
+    "detail": "```js\nconst copy = structuredClone({\n  createdAt: new Date(), items: new Map([[\"a\", 1]])\n})\n```\n\nstructuredClone 支持许多内建类型与循环引用，但不复制函数、DOM 节点或任意自定义类语义，可能抛 DataCloneError。JSON 会丢失或转换部分类型，无法直接处理循环引用和 BigInt。状态更新常常只需复制变更路径，不必深拷贝全量数据。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/API/Window/structuredClone",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/JavaScript/copy.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript 与浏览器 Web API"
+  },
+  {
+    "id": "web-interview-javascript-closure-8f5f73fa",
+    "category": "javascript",
+    "topic": "核心问答",
+    "title": "说说你对闭包的理解？闭包使用场景",
+    "tags": [
+      "javascript",
+      "已修订"
+    ],
+    "summary": "闭包让函数保留对其词法环境中绑定的访问，即使外层函数已经返回。它保存的是可访问的绑定关系，并不总是创建时的一份值快照。",
+    "detail": "```js\nfunction counter() {\n  let count = 0\n  return () => ++count\n}\nconst next = counter()\nnext() // 1\nnext() // 2\n```\n\n闭包适合封装状态、工厂函数和回调。长期存活的监听器可能通过闭包保留大型数据，需要主动解除引用；闭包本身不等于内存泄漏。React 每次渲染创建新的词法环境，旧回调读取旧渲染状态是另一层具体语义。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/JavaScript/closure.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript 与浏览器 Web API"
+  },
+  {
+    "id": "web-interview-javascript-scope-da85b172",
+    "category": "javascript",
+    "topic": "核心问答",
+    "title": "说说你对作用域链的理解",
+    "tags": [
+      "javascript",
+      "已修订"
+    ],
+    "summary": "JavaScript 按词法位置解析变量：先查当前作用域，再逐层查外层，直到全局。调用位置不会改变普通函数创建时的外层作用域。",
+    "detail": "let/const 有块级作用域和暂时性死区；var 通常属于函数作用域。闭包能延长环境中绑定的可达时间，但不改变查找方向。\n\n模块顶层变量不自动成为 window 属性，浏览器脚本与模块、Node 的模块包装也不同。避免同名遮蔽造成误读，使用显式参数传递业务依赖，而不是依赖全局可变变量。",
+    "source": "https://developer.mozilla.org/en-US/docs/Glossary/Scope",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/JavaScript/scope.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript 与浏览器 Web API"
+  },
+  {
+    "id": "web-interview-javascript-prototype-fac3be9f",
+    "category": "javascript",
+    "topic": "核心问答",
+    "title": "JavaScript原型，原型链 ? 有什么特点？",
+    "tags": [
+      "javascript",
+      "已修订"
+    ],
+    "summary": "对象读取自身不存在的属性时，会沿内部原型链查找。构造函数的 prototype 属性和实例的内部原型有关联，但二者不是同一个概念。",
+    "detail": "```js\nconst base = { greet() { return \"hello\" } }\nconst child = Object.create(base)\nObject.getPrototypeOf(child) === base // true\n```\n\n使用 Object.hasOwn 判断自有属性，避免把继承属性当业务数据。不要依赖旧 __proto__ 访问器；动态修改原型还可能破坏优化与推理。处理不可信对象键时防范原型污染，尤其是路径写入工具和深合并逻辑。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/JavaScript/prototype.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript 与浏览器 Web API"
+  },
+  {
+    "id": "web-interview-javascript-inherit-16052d83",
+    "category": "javascript",
+    "topic": "核心问答",
+    "title": "Javascript如何实现继承？",
+    "tags": [
+      "javascript",
+      "已修订"
+    ],
+    "summary": "class extends 以原型链为基础建立实例方法继承和构造函数继承。子类构造函数访问 this 前必须调用 super，但业务复用不必总使用继承。",
+    "detail": "```js\nclass Shape { area() { return 0 } }\nclass Rect extends Shape {\n  constructor(w, h) { super(); this.w = w; this.h = h }\n  area() { return this.w * this.h }\n}\n```\n\n方法通常位于原型上，实例字段属于实例。组合适合独立能力的拼装，过深继承会让初始化与重写规则难以追踪。手写教学继承可以解释原理，但不能把简化实现当作覆盖内建类和私有字段的完整 polyfill。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/extends",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/JavaScript/inherit.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript 与浏览器 Web API"
+  },
+  {
+    "id": "web-interview-javascript-this-c68658ca",
+    "category": "javascript",
+    "topic": "核心问答",
+    "title": "谈谈this对象的理解",
+    "tags": [
+      "javascript",
+      "已修订"
+    ],
+    "summary": "普通函数的 this 主要由调用形式决定；箭头函数从词法外层捕获 this，不能用 call/apply/bind 重新绑定。严格模式下普通的独立调用不会自动把 this 指向全局。",
+    "detail": "```js\nconst obj = { name: \"A\", read() { return this.name } }\nobj.read() // A\nconst read = obj.read\n// 严格模式下 read() 的 this 为 undefined\n```\n\nnew 调用有独立构造语义，绑定函数与箭头函数也有特殊规则。事件回调的 this 由 API 约定，框架函数组件不依赖类实例 this。不要概括成“this 永远指向最后调用它的对象”。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/JavaScript/this.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript 与浏览器 Web API"
+  },
+  {
+    "id": "web-interview-javascript-context-stack-a022f6f4",
+    "category": "javascript",
+    "topic": "核心问答",
+    "title": "JavaScript中执行上下文和执行栈是什么？",
+    "tags": [
+      "javascript",
+      "已修订"
+    ],
+    "summary": "执行上下文记录当前代码执行所需的环境，调用栈按后进先出管理同步函数调用。词法环境决定变量查找，调用栈决定当前执行顺序，二者不能混淆。",
+    "detail": "同步递归过深会耗尽调用栈。Promise 回调和定时器不会在注册时压入当前同步调用链，而由宿主调度后再执行。\n\n模块、函数和脚本环境对 this、声明和严格模式的规则不同。理解上下文有助于解释闭包与提升，但不应把规范的抽象记录等同于引擎真实的内存布局。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/JavaScript/context_stack.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript 与浏览器 Web API"
+  },
+  {
+    "id": "web-interview-javascript-event-model-e4b28ad0",
+    "category": "javascript",
+    "topic": "核心问答",
+    "title": "说说JavaScript中的事件模型",
+    "tags": [
+      "javascript",
+      "已修订"
+    ],
+    "summary": "DOM 事件通常经历捕获、目标和冒泡阶段，但并非所有事件都会冒泡。监听器通过 addEventListener 注册，并按相同回调与捕获设置移除。",
+    "detail": "```js\nconst controller = new AbortController()\nwindow.addEventListener(\"resize\", onResize, { signal: controller.signal })\n// 生命周期结束\ncontroller.abort()\n```\n\nonce 适合一次监听，passive 表示不会阻止默认行为。阻止传播与阻止默认行为是两回事；处理触摸、鼠标和笔时优先统一考虑 Pointer Events。Shadow DOM 还有事件重定向和 composedPath 边界。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/JavaScript/event_Model.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript 与浏览器 Web API"
+  },
+  {
+    "id": "web-interview-javascript-typeof-instanceof-c32f0301",
+    "category": "javascript",
+    "topic": "核心问答",
+    "title": "typeof 与 instanceof 区别",
+    "tags": [
+      "javascript",
+      "已修订"
+    ],
+    "summary": "typeof 判断基本类型类别，instanceof 通常沿原型链判断构造关系。它们都不是通用的运行时数据结构验证。",
+    "detail": "typeof null 是 object，数组应使用 Array.isArray；instanceof 跨 iframe 可能失效，还可被 Symbol.hasInstance 自定义。Object.prototype.toString.call(value) 能提供内建标签，但也受 Symbol.toStringTag 影响。\n\n接口返回的数据应验证实际字段与范围；不能仅因 typeof value === \"object\" 就信任它符合业务结构，还需处理 null、数组与缺失字段。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/instanceof",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/JavaScript/typeof_instanceof.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript 与浏览器 Web API"
+  },
+  {
+    "id": "web-interview-javascript-event-agent-8404bbed",
+    "category": "javascript",
+    "topic": "核心问答",
+    "title": "解释下什么是事件代理？应用场景？",
+    "tags": [
+      "javascript",
+      "已修订"
+    ],
+    "summary": "事件委托把监听器放在祖先节点，利用传播统一处理多个后代的事件。它适合动态列表，但需要验证事件目标确实属于该容器和预期控件。",
+    "detail": "```js\nlist.addEventListener(\"click\", event => {\n  if (!(event.target instanceof Element)) return\n  const button = event.target.closest(\"button[data-id]\")\n  if (!button || !list.contains(button)) return\n  select(button.dataset.id)\n})\n```\n\n不冒泡的事件需选择可冒泡替代事件或捕获阶段。不要只依赖鼠标点击的自定义 div 来代替按钮；保留键盘和焦点语义。嵌套组件与 Shadow DOM 中还要检查传播边界。",
+    "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/JavaScript/event_agent.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript 与浏览器 Web API"
+  },
+  {
+    "id": "web-interview-javascript-new-ccf4181a",
+    "category": "javascript",
+    "topic": "核心问答",
+    "title": "说说new操作符具体干了什么？",
+    "tags": [
+      "javascript",
+      "已修订"
+    ],
+    "summary": "new 创建实例并设置原型，以该实例为 this 调用可构造函数；若构造函数显式返回对象，返回该对象，否则返回新实例。不是所有函数都可以被 new 调用。",
+    "detail": "箭头函数不能作为构造器，class 构造函数必须通过构造方式调用。Reflect.construct 可以表达构造调用，处理 newTarget 等语义。\n\n教学版实现可用 Object.create 和 apply 解释基本过程，但不能完整模拟 class、内建对象、私有字段和构造器检查。不要把返回值判断写成 typeof result === \"object\" 而漏掉 null 和函数。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/new",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/JavaScript/new.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript 与浏览器 Web API"
+  },
+  {
+    "id": "web-interview-javascript-ajax-aca70b23",
+    "category": "javascript",
+    "topic": "核心问答",
+    "title": "ajax原理是什么？如何实现？",
+    "tags": [
+      "javascript",
+      "已修订"
+    ],
+    "summary": "Ajax 是不整页导航即可与服务器交换数据的方式，可以使用 Fetch 或 XMLHttpRequest。XHR 仍有适用场景，例如常见的上传进度监听，并非统一废弃。",
+    "detail": "```js\nconst response = await fetch(\"/api/items\", { signal })\nif (!response.ok) throw new Error(`HTTP ${response.status}`)\nconst data = await response.json()\n```\n\nFetch 的 HTTP 4xx/5xx 通常不会自动 reject，需要检查状态；204 等无正文响应不能直接按 JSON 解析。请求还要处理取消、超时、CORS 与返回结构校验，不能只判断请求是否完成。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/JavaScript/ajax.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript 与浏览器 Web API"
+  },
+  {
+    "id": "web-interview-javascript-bind-call-apply-868bd50a",
+    "category": "javascript",
+    "topic": "核心问答",
+    "title": "bind、call、apply 区别？如何实现一个bind?",
+    "tags": [
+      "javascript",
+      "已修订"
+    ],
+    "summary": "call/apply 立即调用函数并指定 this，区别是参数列表与参数数组；bind 返回绑定 this 和部分参数的新函数，不会立即调用。",
+    "detail": "箭头函数的词法 this 不受这些方法改变。绑定函数被 new 调用时遵循构造语义，不能把一个简单箭头函数包装器当作完整 bind 实现。\n\n常见用途是传递需要稳定 this 的回调；事件移除需要保存同一个绑定函数引用，不能 add/remove 时各 bind 一次。普通函数组件通常用闭包参数传递，不需要为每个事件引入 this 绑定。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/bind",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/JavaScript/bind_call_apply.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript 与浏览器 Web API"
+  },
+  {
+    "id": "web-interview-javascript-regexp-b8035ee0",
+    "category": "javascript",
+    "topic": "核心问答",
+    "title": "说说你对正则表达式的理解？应用场景？",
+    "tags": [
+      "javascript",
+      "已修订"
+    ],
+    "summary": "正则适合匹配局部文本模式，核心包括字符类、量词、分组、锚点和标志。它不适合代替完整 HTML、URL 或编程语言解析器。",
+    "detail": "带 g/y 标志的正则会维护 lastIndex，重复 test 时要理解状态。用户输入拼入模式需要可靠转义，不能直接当正则源码；支持环境可使用 RegExp.escape。\n\n嵌套的模糊量词可能造成灾难性回溯，处理长输入时限制大小并选择明确模式。Unicode 文本需考虑 u/v 模式和字符边界；格式校验不能代替服务端业务验证。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/JavaScript/regexp.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript 与浏览器 Web API"
+  },
+  {
+    "id": "web-interview-javascript-event-loop-cdc2ff1f",
+    "category": "javascript",
+    "topic": "核心问答",
+    "title": "说说你对事件循环的理解",
+    "tags": [
+      "javascript",
+      "已修订"
+    ],
+    "summary": "浏览器运行同步任务，在微任务检查点清空 Promise/queueMicrotask 等队列，并在合适的渲染机会更新界面。不是每执行一个任务就必然绘制一帧。",
+    "detail": "```js\nconsole.log(1)\nqueueMicrotask(() => console.log(2))\nsetTimeout(() => console.log(3), 0)\n// 通常输出 1、2、3\n```\n\nsetTimeout 的延迟是最早调度阈值，不保证精确执行时间。连续创建微任务可能饿死渲染和输入；长任务应拆分或交给 Worker。Node 的阶段与 nextTick 规则不同，不能照搬浏览器执行顺序题。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/JavaScript/event_loop.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript 与浏览器 Web API"
+  },
+  {
+    "id": "web-interview-javascript-dom-f7e7528b",
+    "category": "javascript",
+    "topic": "核心问答",
+    "title": "DOM常见的操作有哪些？",
+    "tags": [
+      "javascript",
+      "已修订"
+    ],
+    "summary": "DOM 操作包括查询、创建、修改和移除节点，以及事件监听。读取布局与写样式交错可能触发同步布局，应按批次安排并在组件卸载时清理资源。",
+    "detail": "使用 textContent 写普通文本，避免把不可信内容拼进 innerHTML。querySelector 可能返回 null；静态 NodeList 与实时集合的更新行为不同。\n\n框架应用里不要随意改动框架管理的子树；通过 ref 或隔离容器集成第三方编辑器。DocumentFragment 可组织批量节点，但性能收益需测量，不是任何情况下都更快。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/JavaScript/Dom.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript 与浏览器 Web API"
+  },
+  {
+    "id": "web-interview-javascript-bom-635ff298",
+    "category": "javascript",
+    "topic": "核心问答",
+    "title": "说说你对BOM的理解，常见的BOM对象你了解哪些？",
+    "tags": [
+      "javascript",
+      "已修订"
+    ],
+    "summary": "BOM 是对浏览器宿主对象的传统统称，包括 window、location、history、navigator 等；具体能力由各 Web API 定义，而不是一份统一的 BOM 标准。",
+    "detail": "使用 URL 解析地址，History API 管理同文档导航。location 跳转和 history 状态修改有不同网络与历史行为，跨源访问受到限制。\n\nnavigator.onLine 不能保证特定接口可访问；screen 尺寸也不等于布局视口。服务端或 Worker 环境可能没有 window/document，跨环境代码要在明确边界访问浏览器对象。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/API/Window",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/JavaScript/BOM.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript 与浏览器 Web API"
+  },
+  {
+    "id": "web-interview-javascript-tail-recursion-d23d1182",
+    "category": "javascript",
+    "topic": "核心问答",
+    "title": "举例说明你对尾递归的理解，有哪些应用场景",
+    "tags": [
+      "javascript",
+      "已修订"
+    ],
+    "summary": "尾递归指递归调用位于函数返回前的最后一步，不再依赖返回值进行额外运算。尾调用优化取决于运行时支持，不能假设所有浏览器或 Node 都会消除栈增长。",
+    "detail": "例如累加器可以把阶乘改写为尾递归形式，但在不支持优化的引擎中仍可能栈溢出。处理不受控深度的树时，显式栈或迭代通常更可预测。\n\n算法复杂度与调用栈占用要分别分析。异步递归可能避免同步栈累积，却引入任务和 Promise 的内存成本，也不会自动提升总计算效率。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model#tail_calls",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/JavaScript/tail_recursion.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript 与浏览器 Web API"
+  },
+  {
+    "id": "web-interview-javascript-memory-leak-1d713ae4",
+    "category": "javascript",
+    "topic": "核心问答",
+    "title": "说说 JavaScript 中内存泄漏的几种情况？",
+    "tags": [
+      "javascript",
+      "已修订"
+    ],
+    "summary": "泄漏指不再需要的数据仍可从根对象到达，垃圾回收无法释放。常见原因是未清理的监听器、定时器、缓存、闭包和已移除但仍被引用的 DOM。",
+    "detail": "用堆快照比较同一操作反复进入和退出后的保留对象，沿 retaining path 找到持有者。不要仅凭一次内存峰值认定泄漏，正常缓存和 GC 时机也会造成波动。\n\n给缓存设置容量或过期策略；生命周期结束时解除订阅并取消任务。WeakMap 适合对象附属数据，不是所有泄漏问题的通用补丁。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/JavaScript/memory_leak.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript 与浏览器 Web API"
+  },
+  {
+    "id": "web-interview-javascript-cache-64ff3253",
+    "category": "javascript",
+    "topic": "核心问答",
+    "title": "Javascript本地存储的方式有哪些？区别及应用场景？",
+    "tags": [
+      "javascript",
+      "已修订"
+    ],
+    "summary": "Cookie 主要用于 HTTP 状态传递；localStorage/sessionStorage 是同步键值存储；IndexedDB 适合较大结构化数据；Cache API 适合请求响应缓存。选择应考虑容量、事务和安全边界。",
+    "detail": "配额与清理策略由浏览器和存储环境决定，不要把某个固定 MB 数写成所有平台规则。大量同步 localStorage 操作会阻塞主线程；离线文档更适合 IndexedDB，并设计 schema 迁移和写入失败恢复。\n\nHttpOnly Cookie 不可由 JS 读取，但仍需 CSRF 防护；localStorage 中的令牌可被同源脚本读取。登录方案应按威胁模型选择，而不是默认把 JWT 存本地。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/JavaScript/cache.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript 与浏览器 Web API"
+  },
+  {
+    "id": "web-interview-javascript-functional-programming-c8a52907",
+    "category": "javascript",
+    "topic": "核心问答",
+    "title": "说说你对函数式编程的理解？优缺点？",
+    "tags": [
+      "javascript",
+      "已修订"
+    ],
+    "summary": "函数式思路强调纯函数、不可变数据和函数组合，使输入输出容易测试与推理。它是一组设计工具，不要求把所有业务写成嵌套的 map/reduce。",
+    "detail": "纯函数不修改外部状态，相同输入得到相同输出；请求、存储与时间读取放到明确的边界。局部可变变量在不泄露副作用时也可以保持函数对外纯粹。\n\n不可变更新应共享未变化部分，避免为形式上的“纯”反复复制大型数据。复杂流水线需要清晰命名和类型，而不是无限柯里化增加阅读成本。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/JavaScript/functional_programming.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript 与浏览器 Web API"
+  },
+  {
+    "id": "web-interview-javascript-function-cache-ff707721",
+    "category": "javascript",
+    "topic": "核心问答",
+    "title": "Javascript中如何实现函数缓存？函数缓存有哪些应用场景？",
+    "tags": [
+      "javascript",
+      "已修订"
+    ],
+    "summary": "记忆化缓存函数的输入与结果，适合输入可比较且计算昂贵的纯函数。缓存正确性取决于键、失效规则和结果是否可被外部修改。",
+    "detail": "```js\nconst cache = new Map()\nfunction square(n) {\n  if (!cache.has(n)) cache.set(n, n * n)\n  return cache.get(n)\n}\n```\n\n示例只展示机制，平方本身不值得缓存。生产缓存需限制容量；对象键按身份比较，JSON.stringify 也不是万能键。异步缓存要决定失败是否驱逐，并避免把不同用户的结果共用。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/JavaScript/function_cache.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript 与浏览器 Web API"
+  },
+  {
+    "id": "web-interview-javascript-loss-accuracy-0063b0f4",
+    "category": "javascript",
+    "topic": "核心问答",
+    "title": "说说 Javascript 数字精度丢失的问题，如何解决？",
+    "tags": [
+      "javascript",
+      "已修订"
+    ],
+    "summary": "Number 使用二进制浮点表示，部分十进制小数无法精确表达，因此 0.1 + 0.2 不严格等于 0.3。整数精度也受安全整数范围限制。",
+    "detail": "展示格式使用 Intl 或固定小数位，不等于计算已经精确。金额可用最小货币单位整数或明确舍入规则的十进制库，同时检查溢出。\n\nBigInt 解决整数范围，不提供任意精度小数；不能随意转回 Number。浮点近似比较需要结合数值规模选择容差，不能把 Number.EPSILON 当所有量级的统一阈值。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/JavaScript/loss_accuracy.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript 与浏览器 Web API"
+  },
+  {
+    "id": "web-interview-javascript-debounce-throttle-bac84fee",
+    "category": "javascript",
+    "topic": "核心问答",
+    "title": "什么是防抖和节流？有什么区别？如何实现？",
+    "tags": [
+      "javascript",
+      "已修订"
+    ],
+    "summary": "防抖等待一段时间没有新触发后执行，适合搜索输入；节流限制执行频率，适合拖动和滚动反馈。需要明确首触发、末触发、取消和最大等待时间。",
+    "detail": "```js\nfunction debounce(fn, wait) {\n  let timer\n  return (...args) => {\n    clearTimeout(timer)\n    timer = setTimeout(() => fn(...args), wait)\n  }\n}\n```\n\n这是 trailing-only 简化示例；组件场景还需要 cancel、稳定函数身份和卸载清理。防抖不能防止旧网络响应覆盖新结果，仍需 AbortSignal 或请求编号。动画位置更新可以按 requestAnimationFrame 合并。",
+    "source": "https://developer.mozilla.org/en-US/docs/Glossary/Debounce",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/JavaScript/debounce_throttle.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript 与浏览器 Web API"
+  },
+  {
+    "id": "web-interview-javascript-visible-1437c28e",
+    "category": "javascript",
+    "topic": "核心问答",
+    "title": "如何判断一个元素是否在可视区域中？",
+    "tags": [
+      "javascript",
+      "已修订"
+    ],
+    "summary": "IntersectionObserver 适合异步观察元素与视口或滚动容器的交叉情况，常用于懒加载和列表哨兵。它反映几何交叉，不等于用户确实看见了未被遮挡的内容。",
+    "detail": "设置 root、rootMargin 和 threshold 决定观察边界。目标加载完成或组件卸载后取消观察；节点变化时重新绑定目标。\n\n精确位置可读取 getBoundingClientRect，但高频读写要避免布局抖动。元素尺寸变化使用 ResizeObserver，页面后台状态使用 Page Visibility API，不应把所有情况都塞进 scroll 监听器。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/JavaScript/visible.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript 与浏览器 Web API"
+  },
+  {
+    "id": "web-interview-javascript-continue-to-upload-b9d699de",
+    "category": "javascript",
+    "topic": "核心问答",
+    "title": "大文件上传如何做断点续传？",
+    "tags": [
+      "javascript",
+      "已修订"
+    ],
+    "summary": "断点续传需要服务端保存上传会话和已接收分片，客户端恢复时先查询进度，再上传缺失部分。仅把文件切片并发发送还不构成可靠续传。",
+    "detail": "文件指纹计算可放 Worker；控制分片并发，失败使用有限重试和退避。每片带 uploadId、索引和校验信息，服务端验证大小、权限与完整性。\n\n合并操作应幂等，并清理过期会话。刷新后浏览器不一定还能访问原文件，可能需要用户重新选择并验证一致性；不能只按文件名判断内容相同。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/API/Blob/slice",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/JavaScript/continue_to_upload.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript 与浏览器 Web API"
+  },
+  {
+    "id": "web-interview-javascript-pull-up-loading-pull-down-refresh-166a9908",
+    "category": "javascript",
+    "topic": "核心问答",
+    "title": "如何实现上拉加载，下拉刷新？",
+    "tags": [
+      "javascript",
+      "已修订"
+    ],
+    "summary": "上拉加载通常用底部哨兵观察器触发下一页；下拉刷新是一个需要处理手势阈值与滚动冲突的交互。两者都需要加载状态、去重和结束条件。",
+    "detail": "分页请求记录 cursor 和请求编号，避免多个观察回调同时请求同一页。刷新时重置分页并使旧结果失效，列表合并按稳定 ID 去重。\n\n移动端考虑原生 overscroll 行为，不要无条件 preventDefault 破坏页面滚动。保留“加载更多”按钮作为可访问替代方案；长列表使用虚拟化并维护滚动锚定。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/JavaScript/pull_up_loading_pull_down_refresh.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript 与浏览器 Web API"
+  },
+  {
+    "id": "web-interview-javascript-single-sign-55383bdf",
+    "category": "javascript",
+    "topic": "核心问答",
+    "title": "什么是单点登录？如何实现？",
+    "tags": [
+      "javascript",
+      "已修订"
+    ],
+    "summary": "单点登录让多个应用通过可信身份提供方建立各自会话。现代 Web 常使用 OpenID Connect 完成身份认证，OAuth 2.0 主要解决授权，二者不能直接等同。",
+    "detail": "浏览器应用通常采用授权码流程并结合 PKCE；校验 state、nonce、重定向地址和令牌的签发者、受众、有效期。前端不应持有服务端客户端密钥。\n\n各站点 cookie 不会自动跨任意域共享，通常通过重定向或服务端会话交换建立登录。退出需要考虑本地会话和身份提供方会话，避免把“删除一个 localStorage 项”视为完整登出。",
+    "source": "https://openid.net/specs/openid-connect-core-1_0.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/JavaScript/single_sign.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript 与浏览器 Web API"
+  },
+  {
+    "id": "web-interview-javascript-security-4b69d2e4",
+    "category": "javascript",
+    "topic": "核心问答",
+    "title": "web常见的攻击方式有哪些？如何防御？",
+    "tags": [
+      "javascript",
+      "已修订"
+    ],
+    "summary": "Web 安全需要区分 XSS、CSRF、注入、越权与供应链等不同边界。输出编码、权限检查和安全协议必须落到执行位置，不能只在前端隐藏入口。",
+    "detail": "不可信文本默认按文本渲染；允许富文本时使用可靠清洗，并配合 CSP/Trusted Types 等防线。Cookie 会话结合 SameSite、CSRF token 或 Origin 校验等措施。\n\n下载地址和工具请求需要校验目标，服务端对资源访问逐次授权。依赖升级审查、锁文件和构建产物检查有助于降低供应链风险；HTTPS 保护传输，不自动修复应用权限与 XSS。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/Security",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/JavaScript/security.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript 与浏览器 Web API"
+  },
+  {
+    "id": "web-interview-es6-var-let-const-1bed810a",
+    "category": "es6",
+    "topic": "核心问答",
+    "title": "说说var、let、const之间的区别",
+    "tags": [
+      "es6",
+      "已修订"
+    ],
+    "summary": "let/const 有块级作用域与暂时性死区；var 通常是函数作用域，允许重复声明且初始化前读取为 undefined。const 禁止重新绑定，不冻结对象属性。",
+    "detail": "循环内 let 为每轮迭代建立独立绑定，异步回调因此能读取对应索引。模块顶层声明不会自动成为 window 属性。\n\n默认使用 const，需要重新赋值时使用 let；不要仅为“兼容旧写法”继续扩大 var 的作用域。Object.freeze 是浅冻结，与 const 管理的绑定是不同层面的能力。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/es6/var_let_const.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 ECMAScript；各特性注明适用边界"
+  },
+  {
+    "id": "web-interview-es6-object-4f6557b0",
+    "category": "es6",
+    "topic": "核心问答",
+    "title": "现代 JavaScript 的对象复制、解构与遍历有什么边界？",
+    "tags": [
+      "es6",
+      "已修订"
+    ],
+    "summary": "Object.assign、对象展开和解构用于组织对象数据，但通常只处理自有可枚举属性，且只是浅复制。它们不等同于保留原型与所有属性描述符的完整克隆。",
+    "detail": "Object.keys/values/entries 适合遍历普通记录，Object.fromEntries 可反向构造对象。需要 Symbol 或不可枚举属性时使用 Reflect.ownKeys 并检查描述符。\n\n展开读取属性时可能执行 getter。处理外部数据时校验键和值，不能把任意对象合并进配置或原型。按数据模型明确哪些属性允许覆盖，比“通用深合并”更可靠。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/es6/object.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 ECMAScript；各特性注明适用边界"
+  },
+  {
+    "id": "web-interview-es6-function-6d931aff",
+    "category": "es6",
+    "topic": "核心问答",
+    "title": "箭头函数、默认参数和剩余参数如何正确使用？",
+    "tags": [
+      "es6",
+      "已修订"
+    ],
+    "summary": "箭头函数提供词法 this；默认参数在调用时求值；剩余参数把多余参数收集为数组。它们改变的是调用与声明体验，不能忽略各自语义。",
+    "detail": "默认参数只在参数为 undefined 时启用，null 不会触发默认值。箭头函数没有自己的 arguments，也不能作为构造函数。\n\nrest 必须是最后一个形参，spread 则把可迭代值展开到调用位置。超大数组不要无界展开成函数参数，以免超过引擎限制。需要动态 this 的对象方法通常使用普通方法语法。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/es6/function.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 ECMAScript；各特性注明适用边界"
+  },
+  {
+    "id": "web-interview-es6-set-map-63a705c2",
+    "category": "es6",
+    "topic": "核心问答",
+    "title": "Map、Set 与 WeakMap、WeakSet 如何选择？",
+    "tags": [
+      "es6",
+      "已修订"
+    ],
+    "summary": "Set 保存唯一值，Map 保存键值映射且键不限于字符串。对象键按身份比较，不进行深比较；二者按插入顺序迭代。",
+    "detail": "Map 的大小用 size，判断存在用 has，避免把 get 返回 undefined 与“不存在”混淆。Set 去重对象只去掉相同引用，不会合并字段相同的两个对象。\n\nWeakMap/WeakSet 用于弱引用关联，不可枚举，也没有 size。现代规范允许对象和非注册 Symbol 作为弱持有键/值，具体运行时需检查支持；不能依赖 GC 的精确时机执行业务清理。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WeakMap",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/es6/set_map.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 ECMAScript；各特性注明适用边界"
+  },
+  {
+    "id": "web-interview-es6-promise-3a1f824b",
+    "category": "es6",
+    "topic": "核心问答",
+    "title": "你是怎么理解ES6中 Promise的？使用场景？",
+    "tags": [
+      "es6",
+      "已修订"
+    ],
+    "summary": "Promise 表示最终完成或失败的异步结果，状态一旦落定就不再改变。then 返回新 Promise，回调返回值和抛出的错误决定后续链的结果。",
+    "detail": "executor 同步执行，then/catch 回调通过微任务运行。Promise.all 快速失败但不会自动取消其他任务；allSettled 收集全部结果，any 等待首个成功。\n\n错误需要被明确处理，未处理 rejection 不是“不会影响程序”。取消底层请求通常使用 AbortController，Promise 本身不提供通用取消。并发上限需要任务队列，不能认为 await Promise.all 会自动限流。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/es6/promise.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 ECMAScript；各特性注明适用边界"
+  },
+  {
+    "id": "web-interview-es6-generator-06499816",
+    "category": "es6",
+    "topic": "核心问答",
+    "title": "怎么理解ES6中 Generator的？使用场景？",
+    "tags": [
+      "es6",
+      "已修订"
+    ],
+    "summary": "Generator 函数通过 yield 暂停并在 next 时恢复，返回可迭代的迭代器。async generator 将这种分步生产扩展为异步迭代，适合消费流式数据。",
+    "detail": "```js\nasync function* pages(load) {\n  let cursor\n  do {\n    const page = await load(cursor)\n    yield page.items\n    cursor = page.nextCursor\n  } while (cursor)\n}\n```\n\n生产消费者仍需处理错误和取消；提前 break 时使用 finally 清理资源。Generator 本身不是线程，也不会自动并行执行计算，单次同步 next 仍可能阻塞主线程。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function*",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/es6/generator.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 ECMAScript；各特性注明适用边界"
+  },
+  {
+    "id": "web-interview-es6-proxy-f6698e2c",
+    "category": "es6",
+    "topic": "核心问答",
+    "title": "你是怎么理解ES6中Proxy的？使用场景?",
+    "tags": [
+      "es6",
+      "已修订"
+    ],
+    "summary": "Proxy 拦截对象的内部操作，Reflect 提供与这些操作对应的默认行为。它适合响应式、访问控制代理或开发期校验，但有不变量约束和身份边界。",
+    "detail": "```js\nconst proxy = new Proxy(target, {\n  get(obj, key, receiver) {\n    return Reflect.get(obj, key, receiver)\n  }\n})\n```\n\nreceiver 影响 getter 的 this。代理不等于复制对象，也不能自动代理所有内部槽行为；Map、私有字段和第三方实例可能需要专门处理。前端代理检查不能代替服务端授权。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/es6/proxy.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 ECMAScript；各特性注明适用边界"
+  },
+  {
+    "id": "web-interview-es6-module-135f76a4",
+    "category": "es6",
+    "topic": "核心问答",
+    "title": "ESM 与 CommonJS 的绑定、加载和互操作有什么区别？",
+    "tags": [
+      "es6",
+      "已修订"
+    ],
+    "summary": "ESM 使用静态 import/export 和 live bindings，便于链接与静态分析；CommonJS 通过 require/module.exports 组织模块。两者在解析、加载和互操作上有不同规则。",
+    "detail": "ESM 导入绑定不能由导入方重新赋值，但导出的对象仍可能可变。CommonJS 导出对象也可以共享并被修改，因此“CJS 都是值复制”并不准确。\n\n动态 import 返回 Promise，可用于按需加载。浏览器模块遵循 URL 与 CORS 规则，Node 还需结合 package.json 的 type/exports 与扩展名。循环依赖应通过清晰依赖方向解决，不依赖碰巧的执行时机。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/es6/module.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 ECMAScript；各特性注明适用边界"
+  },
+  {
+    "id": "web-interview-css-selector-1c98e8d5",
+    "category": "css",
+    "topic": "核心问答",
+    "title": "css选择器有哪些？优先级？哪些属性可以继承？",
+    "tags": [
+      "css",
+      "已修订"
+    ],
+    "summary": "选择器包括类型、类、ID、属性、伪类、伪元素和组合器。冲突先比较来源、重要性和层叠层等条件，再比较选择器优先级，不能把优先级当十进制权重相加。",
+    "detail": "优先级按 ID、类/属性/伪类、类型/伪元素分组比较；:where 的优先级为零，:is/:not/:has 由参数决定。继承只在适用属性和层叠规则允许时发生，不是所有属性都会继承。\n\ncolor、font 等常继承，margin/padding 通常不继承。需要诊断冲突时在 DevTools 查看生效声明、层和继承来源，避免不断叠加 !important。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascade/Specificity",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/css/selector.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代浏览器；具体特性需检查兼容性"
+  },
+  {
+    "id": "web-interview-css-em-px-rem-vh-vw-e0114c56",
+    "category": "css",
+    "topic": "核心问答",
+    "title": "说说em/px/rem/vh/vw区别?",
+    "tags": [
+      "css",
+      "已修订"
+    ],
+    "summary": "px 是 CSS 像素，不等于一个物理像素；rem 相对根元素字体大小；em 在字体大小计算和其他属性中的参照不同；vw/vh 相对视口尺寸。",
+    "detail": "文字使用 rem 便于尊重用户字号设置；布局可以结合百分比、Grid 和 clamp，自适应不应只依靠统一缩放根字体。\n\n移动端浏览器工具栏改变可视高度，现代布局可按需求使用 svh/lvh/dvh。100vw 也可能包含滚动条导致横向溢出，普通内容容器通常优先 width:100%。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/length",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/css/em_px_rem_vh_vw.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代浏览器；具体特性需检查兼容性"
+  },
+  {
+    "id": "web-interview-css-dp-px-dpr-ppi-442d1413",
+    "category": "css",
+    "topic": "核心问答",
+    "title": "说说设备像素、css像素、设备独立像素、dpr、ppi 之间的区别？",
+    "tags": [
+      "css",
+      "已修订"
+    ],
+    "summary": "CSS 像素用于布局，设备像素是屏幕实际像素；devicePixelRatio 描述两者在当前环境下的比例。PPI 表示物理像素密度，不能仅凭 DPR 推算设备尺寸。",
+    "detail": "Canvas 的 CSS 尺寸与绘图缓冲尺寸应分开设置，按 DPR 调整缓冲并缩放坐标，避免高密度屏模糊。图片可通过 srcset/sizes 提供合适资源。\n\n页面缩放和显示器切换可能改变 DPR，不能只在首次加载读一次。更高分辨率增加内存和带宽，画布导出应设置上限，避免盲目乘以很大的缩放比例。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/css/dp_px_dpr_ppi.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代浏览器；具体特性需检查兼容性"
+  },
+  {
+    "id": "web-interview-css-hide-attributes-ade6ef26",
+    "category": "css",
+    "topic": "核心问答",
+    "title": "css中，有哪些方式可以隐藏页面元素？区别?",
+    "tags": [
+      "css",
+      "已修订"
+    ],
+    "summary": "display:none 通常移除布局占位，visibility:hidden 保留占位，opacity:0 只让视觉透明。隐藏方式还会影响焦点、命中测试和可访问树，不能仅比较看不看得见。",
+    "detail": "opacity:0 的控件仍可能响应点击和键盘聚焦；pointer-events:none 也不自动禁止键盘访问。aria-hidden 只影响辅助技术，不会自动隐藏或禁用交互。\n\n折叠区域可根据需求使用 hidden/inert 和合理的焦点管理；仅供读屏的文本应使用经过验证的 visually-hidden 样式。不要隐藏仍持有焦点的元素而不安排焦点去向。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/inert",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/css/hide_attributes.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代浏览器；具体特性需检查兼容性"
+  },
+  {
+    "id": "web-interview-css-bfc-d76ac3e1",
+    "category": "css",
+    "topic": "核心问答",
+    "title": "谈谈你对BFC的理解？",
+    "tags": [
+      "css",
+      "已修订"
+    ],
+    "summary": "块格式化上下文提供独立的块布局区域，会影响浮动包围、外边距折叠和相邻浮动关系。需要建立独立块布局时，display:flow-root 通常能直接表达意图。",
+    "detail": "```css\n.container { display: flow-root; }\n```\n\noverflow:auto/hidden 也可能建立相关格式化上下文，但会引入滚动或裁剪副作用，不应只为清除浮动滥用。Flex/Grid 建立各自的格式化上下文，不能把所有布局行为都简单归结为 BFC。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_display/Block_formatting_context",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/css/BFC.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代浏览器；具体特性需检查兼容性"
+  },
+  {
+    "id": "web-interview-css-center-e25412d1",
+    "category": "css",
+    "topic": "核心问答",
+    "title": "元素水平垂直居中的方法有哪些？如果元素不定宽高呢？",
+    "tags": [
+      "css",
+      "已修订"
+    ],
+    "summary": "未知尺寸元素居中通常用 Flex 或 Grid，不必先计算宽高。区分行内文字居中、块自身居中和容器内项目对齐，选择对应布局机制。",
+    "detail": "```css\n.center { display: grid; place-items: center; min-height: 100dvh; }\n```\n\n单行方向对齐可用 Flex 的 justify-content/align-items。绝对定位加 translate 会脱离正常流，适合叠层而不是所有页面布局。检查长文本、内容超高和键盘聚焦场景，不能为垂直居中裁掉超出视口的内容。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_box_alignment",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/css/center.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代浏览器；具体特性需检查兼容性"
+  },
+  {
+    "id": "web-interview-css-column-layout-5b0dc063",
+    "category": "css",
+    "topic": "核心问答",
+    "title": "如何实现两栏布局，右侧自适应？三栏布局中间自适应呢？",
+    "tags": [
+      "css",
+      "已修订"
+    ],
+    "summary": "固定侧栏加弹性内容适合 Grid 的固定轨道与 minmax(0,1fr)，也可用 Flex 配合 min-width:0。窄屏应按内容需要切换为单列或抽屉。",
+    "detail": "```css\n.layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); }\n@media (width < 768px) {\n  .layout { grid-template-columns: 1fr; }\n}\n```\n\n三栏可以使用 `220px minmax(0,1fr) 240px`，再按可用空间折叠辅助栏。不要继续用负 margin 和多重 float 作为现代布局首选；旧技巧可理解历史，但不必在主知识库重复维护。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/css/column_layout.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代浏览器；具体特性需检查兼容性"
+  },
+  {
+    "id": "web-interview-css-grid-1c12d73c",
+    "category": "css",
+    "topic": "核心问答",
+    "title": "介绍一下grid网格布局",
+    "tags": [
+      "css",
+      "已修订"
+    ],
+    "summary": "Grid 通过行列轨道组织二维布局，fr 分配可用空间，minmax 约束轨道范围，auto-fit/auto-fill 控制自动重复轨道。子项的最小内容尺寸仍可能造成溢出。",
+    "detail": "```css\n.cards {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));\n  gap: 1rem;\n}\n```\n\nauto-fit 会折叠空轨道，auto-fill 保留可容纳的轨道。subgrid 可以让子网格沿用父网格轨道，适合跨卡片对齐标题与操作区；采用前检查目标浏览器支持并保留合理降级。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/css/grid.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代浏览器；具体特性需检查兼容性"
+  },
+  {
+    "id": "web-interview-css-css3-features-b90db1d0",
+    "category": "css",
+    "topic": "核心问答",
+    "title": "现代 CSS 应重点掌握哪些能力？",
+    "tags": [
+      "css",
+      "已修订"
+    ],
+    "summary": "现代 CSS 按独立模块演进，不再适合用一份固定的“CSS3 新增特性清单”覆盖。学习重点应放在布局、层叠、响应式、交互和兼容性。",
+    "detail": "优先理解 Grid/Subgrid、容器查询、:has、嵌套、@layer/@scope、逻辑属性与动态视口单位。新能力需要结合产品浏览器范围检查，不要因为文档存在就默认全端可用。\n\n用 @supports 做渐进增强，基础功能在不支持时仍可访问。CSS 新能力能减少脚本和预处理器代码，但不能自动代替焦点管理、权限或业务状态。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/css/css3_features.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代浏览器；具体特性需检查兼容性"
+  },
+  {
+    "id": "web-interview-css-animation-55299992",
+    "category": "css",
+    "topic": "核心问答",
+    "title": "css3动画有哪些？",
+    "tags": [
+      "css",
+      "已修订"
+    ],
+    "summary": "transition 描述属性值变化的过渡，animation/keyframes 描述更完整的时间序列。选择还要考虑用户输入、退出时机和减少动态效果的偏好。",
+    "detail": "优先尝试 transform/opacity，并通过性能面板确认是否仍有布局或大面积绘制。will-change 不应长期铺满所有元素，否则可能增加图层与内存成本。\n\n```css\n@media (prefers-reduced-motion: reduce) {\n  .animated { animation: none; transition: none; }\n}\n```\n\n动画不应成为理解状态的唯一渠道；滚动驱动动画和 View Transition 作为渐进增强，保留直接展示最终状态的路径。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_animations",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/css/animation.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代浏览器；具体特性需检查兼容性"
+  },
+  {
+    "id": "web-interview-css-layout-painting-2e074f2d",
+    "category": "css",
+    "topic": "核心问答",
+    "title": "怎么理解回流跟重绘？什么场景下会触发？",
+    "tags": [
+      "css",
+      "已修订"
+    ],
+    "summary": "布局计算元素几何位置，绘制生成可见内容，合成组织图层。样式变化触发哪些步骤取决于属性、布局依赖与浏览器实现，不能把某个属性永久归为“零成本”。",
+    "detail": "写样式后立即读取 offsetWidth/getBoundingClientRect 等布局信息可能强制同步布局；循环中读写交错尤其容易放大开销。尽量先批量读再批量写。\n\n使用 Performance 面板定位长任务、布局和绘制区域。requestAnimationFrame 用于协调帧更新，但回调中的大计算仍阻塞主线程；减少节点数量与布局依赖往往更有效。",
+    "source": "https://web.dev/articles/avoid-large-complex-layouts-and-layout-thrashing",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/css/layout_painting.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代浏览器；具体特性需检查兼容性"
+  },
+  {
+    "id": "web-interview-css-css-performance-567a43d9",
+    "category": "css",
+    "topic": "核心问答",
+    "title": "如果要做优化，CSS提高性能的方法有哪些？",
+    "tags": [
+      "css",
+      "已修订"
+    ],
+    "summary": "CSS 性能优化应以真实布局和绘制成本为依据，优先减少大型 DOM、强制同步布局、昂贵视觉效果和无效离屏渲染，而不是只背“少写后代选择器”。",
+    "detail": "长页面可以考虑 content-visibility 与合理占位尺寸；大型互动列表也可能需要虚拟化。图片与字体预留尺寸减少布局偏移，动画尽量避免反复改变大范围几何布局。\n\n压缩和缓存改善传输，不能解决主线程渲染瓶颈。测量移动设备上的交互与滚动，再决定是否使用 containment 或图层提示，避免优化导致裁剪、定位或可访问性退化。",
+    "source": "https://web.dev/articles/content-visibility",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/css/css_performance.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代浏览器；具体特性需检查兼容性"
+  },
+  {
+    "id": "web-interview-css-single-multi-line-72d5d4ea",
+    "category": "css",
+    "topic": "核心问答",
+    "title": "如何实现单行／多行文本溢出的省略样式？",
+    "tags": [
+      "css",
+      "已修订"
+    ],
+    "summary": "单行省略通常需要受约束的宽度、禁止换行、隐藏溢出和 text-overflow；多行截断需结合 line-clamp 的兼容写法与布局限制。",
+    "detail": "```css\n.one-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\n.multi-line {\n  display: -webkit-box;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 3;\n  overflow: hidden;\n}\n```\n\nFlex/Grid 子项可能还需要 min-width:0。截断只是视觉处理，重要信息应提供展开或详情入口，不要仅靠 title 属性让手机用户猜测完整内容。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/line-clamp",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/css/single_multi_line.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代浏览器；具体特性需检查兼容性"
+  },
+  {
+    "id": "web-interview-css-visual-scrolling-51fe2f1c",
+    "category": "css",
+    "topic": "核心问答",
+    "title": "如何使用css完成视差滚动效果?",
+    "tags": [
+      "css",
+      "已修订"
+    ],
+    "summary": "视差滚动让不同层以不同速度移动，形成深度感。它是可选视觉增强，应先保证阅读、键盘操作和移动设备性能。",
+    "detail": "可以通过 transform 配合帧调度或支持环境中的滚动驱动动画实现；不要在每次 scroll 回调里反复读写布局。背景固定在移动端可能有性能和兼容差异。\n\n为 prefers-reduced-motion 提供静态展示，避免视觉层遮挡可点击内容。长页面动画需要在低端设备测量，并在不支持新 API 时保持正常文档流。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/css/visual_scrolling.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代浏览器；具体特性需检查兼容性"
+  },
+  {
+    "id": "web-interview-css-triangle-01bf74a9",
+    "category": "css",
+    "topic": "核心问答",
+    "title": "CSS如何画一个三角形？原理是什么？",
+    "tags": [
+      "css",
+      "已修订"
+    ],
+    "detail": "![](https://static.vue-js.com/bd310120-a279-11eb-85f6-6fac77c0c9b3.png)\n\n## 一、前言\n\n在前端开发的时候，我们有时候会需要用到一个三角形的形状，比如地址选择或者播放器里面播放按钮\n\n ![](https://static.vue-js.com/d6d8ff60-a279-11eb-85f6-6fac77c0c9b3.png)\n\n通常情况下，我们会使用图片或者`svg`去完成三角形效果图，但如果单纯使用`css`如何完成一个三角形呢？\n\n实现过程似乎也并不困难，通过边框就可完成\n\n\n## 二、实现过程\n\n在以前也讲过盒子模型，默认情况下是一个矩形，实现也很简单\n\n```html\n<style>\n    .border {\n        width: 50px;\n        height: 50px;\n        border: 2px solid;\n        border-color: #96ceb4 #ffeead #d9534f #ffad60;\n    }\n</style>\n<div class=\"border\"></div>\n```\n\n效果如下图所示：\n\n ![](https://static.vue-js.com/e3f244e0-a279-11eb-ab90-d9ae814b240d.png)\n\n将`border`设置`50px`，效果图如下所示：\n\n ![](https://static.vue-js.com/ee0b42b0-a279-11eb-ab90-d9ae814b240d.png)\n\n白色区域则为`width`、`height`，这时候只需要你将白色区域部分宽高逐渐变小，最终变为0，则变成如下图所示：\n\n ![](https://static.vue-js.com/2afaa030-a27a-11eb-85f6-6fac77c0c9b3.png)\n\n这时候就已经能够看到4个不同颜色的三角形，如果需要下方三角形，只需要将上、左、右边框设置为0就可以得到下方的红色三角形\n\n ![](https://static.vue-js.com/2afaa030-a27a-11eb-85f6-6fac77c0c9b3.png)\n\n但这种方式，虽然视觉上是实现了三角形，但实际上，隐藏的部分任然占据部分高度，需要将上方的宽度去掉\n\n最终实现代码如下：\n\n```css\n.border {\n    width: 0;\n    height: 0;\n    border-style:solid;\n    border-width: 0 50px 50px;\n    border-color: transparent transparent #d9534f;\n}\n```\n\n如果想要实现一个只有边框是空心的三角形，由于这里不能再使用`border`属性，所以最直接的方法是利用伪类新建一个小一点的三角形定位上去\n\n```css\n.border {\n    width: 0;\n    height: 0;\n    border-style:solid;\n    border-width: 0 50px 50px;\n    border-color: transparent transparent #d9534f;\n    position: relative;\n}\n.border:after{\n    content: '';\n    border-style:solid;\n    border-width: 0 40px 40px;\n    border-color: transparent transparent #96ceb4;\n    position: absolute;\n    top: 0;\n    left: 0;\n}\n```\n\n效果图如下所示：\n\n ![i](https://static.vue-js.com/59f4d720-a27a-11eb-85f6-6fac77c0c9b3.png)\n\n伪类元素定位参照对象的内容区域宽高都为0，则内容区域即可以理解成中心一点，所以伪元素相对中心这点定位\n\n将元素定位进行微调以及改变颜色，就能够完成下方效果图：\n\n ![](https://static.vue-js.com/653a6e10-a27a-11eb-85f6-6fac77c0c9b3.png)\n\n最终代码如下：\n\n```css\n.border:after {\n    content: '';\n    border-style: solid;\n    border-width: 0 40px 40px;\n    border-color: transparent transparent #96ceb4;\n    position: absolute;\n    top: 6px;\n    left: -40px;\n}\n```\n\n\n\n## 三、原理分析\n\n可以看到，边框是实现三角形的部分，边框实际上并不是一个直线，如果我们将四条边设置不同的颜色，将边框逐渐放大，可以得到每条边框都是一个梯形\n\n ![](https://static.vue-js.com/78d4bd90-a27a-11eb-85f6-6fac77c0c9b3.png)\n\n当分别取消边框的时候，发现下面几种情况：\n\n- 取消一条边的时候，与这条边相邻的两条边的接触部分会变成直的\n- 当仅有邻边时， 两个边会变成对分的三角\n- 当保留边没有其他接触时，极限情况所有东西都会消失\n\n ![](https://static.vue-js.com/84586ef0-a27a-11eb-85f6-6fac77c0c9b3.png)\n\n通过上图的变化规则，利用旋转、隐藏，以及设置内容宽高等属性，就能够实现其他类型的三角形\n\n如设置直角三角形，如上图倒数第三行实现过程，我们就能知道整个实现原理\n\n实现代码如下：\n\n```css\n.box {\n    /* 内部大小 */\n    width: 0px;\n    height: 0px;\n    /* 边框大小 只设置两条边*/\n    border-top: #4285f4 solid;\n    border-right: transparent solid;\n    border-width: 85px; \n    /* 其他设置 */\n    margin: 50px;\n}\n```\n\n\n\n## 参考文献\n\n- https://www.cnblogs.com/echolun/p/11888612.html\n- https://juejin.cn/post/6844903567795421197\n- https://vue3js.cn/interview",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/border",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/css/triangle.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代浏览器；具体特性需检查兼容性"
+  },
+  {
+    "id": "web-interview-css-sass-less-stylus-820f2434",
+    "category": "css",
+    "topic": "核心问答",
+    "title": "CSS 预处理器与原生 CSS 能力如何选择？",
+    "tags": [
+      "css",
+      "已修订"
+    ],
+    "summary": "CSS 预处理器在构建时提供变量、混入、函数和组织能力；CSS 自定义属性在运行时参与层叠和继承。两者不等价，应根据动态性和团队工具选择。",
+    "detail": "现代 CSS 已有嵌套等能力，不必为少量语法糖引入额外工具。需要 Sass 时优先当前维护的实现与模块系统，使用 @use/@forward 组织依赖，避免把旧 @import 当新项目默认方式。\n\n预处理器变量不能直接响应运行时主题切换，主题颜色适合 CSS 变量。生成 CSS 仍需检查体积、选择器层级和 source map；构建抽象不能代替理解浏览器样式规则。",
+    "source": "https://sass-lang.com/documentation/at-rules/use/",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/css/sass_less_stylus.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代浏览器；具体特性需检查兼容性"
+  },
+  {
+    "id": "web-interview-typescript-typescript-javascript-c82d6c17",
+    "category": "typescript",
+    "topic": "核心问答",
+    "title": "说说你对 TypeScript 的理解？与 JavaScript 的区别？",
+    "tags": [
+      "typescript",
+      "已修订"
+    ],
+    "summary": "TypeScript 为 JavaScript 提供静态类型分析和开发工具。大部分类型在运行前被擦除，因此类型声明不会自动验证网络响应，也不会改变 JavaScript 的运行时规则。",
+    "detail": "编译器和构建器职责要区分：Vite 的 TS 转译不代替 tsc 类型检查。开启 strict 并在 CI 执行类型检查，避免仅凭页面可运行判断正确。\n\nTypeScript 7 使用原生编译器实现，升级还需检查编辑器、插件和依赖编译器 API 的工具兼容性。不要把编译器实现语言的变化误解成 TS 代码运行在 Go 环境。",
+    "source": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/typescript/typescript_javascript.md",
+    "reviewedAt": "2026-12-08",
+    "version": "TypeScript 7；兼顾 6.x 迁移"
+  },
+  {
+    "id": "web-interview-typescript-data-type-a835d015",
+    "category": "typescript",
+    "topic": "核心问答",
+    "title": "说说 typescript 的数据类型有哪些？",
+    "tags": [
+      "typescript",
+      "已修订"
+    ],
+    "summary": "除了 JavaScript 的基础类型，TypeScript 还提供联合、交叉、字面量、元组、unknown、never 等类型表达。any 会弱化检查，unknown 要先收窄后使用。",
+    "detail": "```ts\nfunction read(value: unknown) {\n  if (typeof value === \"string\") return value.trim()\n  throw new Error(\"需要字符串\")\n}\n```\n\nnever 表示不会出现的值，可用于穷尽检查；void 表示不依赖返回值，不等于任何场景都只能返回 undefined。优先小写 string/number/boolean，避免用装箱对象类型描述普通值。",
+    "source": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/typescript/data_type.md",
+    "reviewedAt": "2026-12-08",
+    "version": "TypeScript 7；兼顾 6.x 迁移"
+  },
+  {
+    "id": "web-interview-typescript-enum-eecca474",
+    "category": "typescript",
+    "topic": "核心问答",
+    "title": "说说你对 TypeScript 中枚举类型的理解？应用场景？",
+    "tags": [
+      "typescript",
+      "已修订"
+    ],
+    "summary": "enum 可以声明数值或字符串成员，通常会生成运行时代码。它仍是有效语法；是否使用取决于是否需要运行时枚举对象以及工具链兼容性。",
+    "detail": "```ts\nconst Status = { Idle: \"idle\", Running: \"running\" } as const\ntype Status = typeof Status[keyof typeof Status]\n```\n\n字面量联合与 as const 对象常能覆盖状态枚举需求。数值枚举与字符串枚举的反向映射行为不同；对外接口应验证实际值，而不是强制断言为枚举。发布库使用 const enum 时要考虑消费方隔离编译与版本不一致风险。",
+    "source": "https://www.typescriptlang.org/docs/handbook/enums.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/typescript/enum.md",
+    "reviewedAt": "2026-12-08",
+    "version": "TypeScript 7；兼顾 6.x 迁移"
+  },
+  {
+    "id": "web-interview-typescript-interface-20cfa9b2",
+    "category": "typescript",
+    "topic": "核心问答",
+    "title": "说说你对 TypeScript 中接口的理解？应用场景？",
+    "tags": [
+      "typescript",
+      "已修订"
+    ],
+    "summary": "interface 描述对象的结构契约，不是只能由类实现的一组抽象方法。普通对象、函数对象与类实例都能通过结构化兼容满足接口。",
+    "detail": "```ts\ninterface User { id: string; name?: string }\nconst user: User = { id: \"u1\" }\n```\n\ninterface 支持扩展和声明合并；type 还能直接表达联合、条件类型等。readonly 主要是类型检查约束，不会在运行时冻结对象。可选属性与值为 undefined 的必需属性不同，exactOptionalPropertyTypes 会进一步收紧相关赋值。",
+    "source": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/typescript/interface.md",
+    "reviewedAt": "2026-12-08",
+    "version": "TypeScript 7；兼顾 6.x 迁移"
+  },
+  {
+    "id": "web-interview-typescript-class-da8dfb5b",
+    "category": "typescript",
+    "topic": "核心问答",
+    "title": "说说你对 TypeScript 中类的理解？应用场景？",
+    "tags": [
+      "typescript",
+      "已修订"
+    ],
+    "summary": "TypeScript 为 JavaScript class 增加类型、可见性和抽象声明等检查。类型层面的 private 与 JavaScript #private 字段不同，后者有运行时私有语义。",
+    "detail": "implements 只检查实例满足接口，不会把接口实现自动注入类中。抽象类可提供公共实现，仍需子类补齐抽象成员。\n\n静态成员属于构造器，实例成员属于实例；字段初始化要遵循 strictPropertyInitialization。为数据结构建类前先判断普通对象与函数是否足够，避免只为类型注解引入多层继承。",
+    "source": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/typescript/class.md",
+    "reviewedAt": "2026-12-08",
+    "version": "TypeScript 7；兼顾 6.x 迁移"
+  },
+  {
+    "id": "web-interview-typescript-function-2e073471",
+    "category": "typescript",
+    "topic": "核心问答",
+    "title": "说说你对 TypeScript 中函数的理解？与 JavaScript 函数的区别？",
+    "tags": [
+      "typescript",
+      "已修订"
+    ],
+    "summary": "函数类型描述参数、返回值和调用关系。重载用于多个输入输出组合，泛型用于保留类型关联；只需要接受几种值时联合类型往往更简单。",
+    "detail": "```ts\nfunction first<T>(items: readonly T[]): T | undefined {\n  return items[0]\n}\n```\n\n返回值要反映空数组等边界。可选参数与默认参数影响调用形式，rest 可结合元组表达参数序列。异步函数返回 Promise；传给期望 void 的回调时，类型允许不等于调用方会等待或处理拒绝。",
+    "source": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/typescript/function.md",
+    "reviewedAt": "2026-12-08",
+    "version": "TypeScript 7；兼顾 6.x 迁移"
+  },
+  {
+    "id": "web-interview-typescript-generic-ea0cfa9c",
+    "category": "typescript",
+    "topic": "核心问答",
+    "title": "说说你对 TypeScript 中泛型的理解？应用场景？",
+    "tags": [
+      "typescript",
+      "已修订"
+    ],
+    "summary": "泛型表达输入、输出或多个参数之间的类型关系，使复用代码保留具体类型信息。只有单处出现且不约束关系的类型参数常常没有必要。",
+    "detail": "```ts\nfunction get<T, K extends keyof T>(obj: T, key: K): T[K] {\n  return obj[key]\n}\n```\n\n约束描述操作所需的最小能力，不能通过 as T 假装任意值满足调用方类型。接口函数返回 Promise<T> 并不验证服务端数据；应先进行运行时校验，再产生可信业务类型。",
+    "source": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/typescript/generic.md",
+    "reviewedAt": "2026-12-08",
+    "version": "TypeScript 7；兼顾 6.x 迁移"
+  },
+  {
+    "id": "web-interview-typescript-high-type-60b0902d",
+    "category": "typescript",
+    "topic": "核心问答",
+    "title": "说说你对 TypeScript 中高级类型的理解？有哪些？",
+    "tags": [
+      "typescript",
+      "已修订"
+    ],
+    "summary": "高级类型用于从已有类型推导结构，包括 keyof、索引访问、映射类型、条件类型和模板字面量。工具类型应服务于业务契约，而不是追求复杂类型体操。",
+    "detail": "Partial/Pick/Omit/Record 可表达常见映射；ReturnType/Awaited 可推导返回结果。条件类型作用于裸类型参数时可能对联合分发，需要理解是否符合预期。\n\nreadonly、品牌类型或模板字符串约束通常只存在于编译期。深递归类型可能增加编译成本，错误信息难懂时考虑更直接的类型或运行时 schema。",
+    "source": "https://www.typescriptlang.org/docs/handbook/2/types-from-types.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/typescript/high%20type.md",
+    "reviewedAt": "2026-12-08",
+    "version": "TypeScript 7；兼顾 6.x 迁移"
+  },
+  {
+    "id": "web-interview-typescript-decorator-11737dbf",
+    "category": "typescript",
+    "topic": "核心问答",
+    "title": "标准装饰器与旧 experimentalDecorators 有什么区别？",
+    "tags": [
+      "typescript",
+      "已修订"
+    ],
+    "summary": "TypeScript 支持标准化方向的装饰器语义，也保留旧 experimentalDecorators 模式。两者的参数、初始化与元数据行为不同，不能直接混用示例。",
+    "detail": "现代方法装饰器接收被装饰值与 context，可返回替换函数或注册初始化逻辑。旧模式常见 target/key/descriptor 参数，并被部分框架用于参数装饰器和元数据。\n\n标准装饰器不兼容旧 emitDecoratorMetadata 语义，也不提供旧式参数装饰器。使用依赖注入框架时按该框架明确支持的模式配置。装饰器不是 ES2015 特性，更不是开启一个选项就能兼容全部实现。",
+    "source": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html#decorators",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/typescript/decorator.md",
+    "reviewedAt": "2026-12-08",
+    "version": "TypeScript 7；兼顾 6.x 迁移"
+  },
+  {
+    "id": "web-interview-typescript-namespace-module-8840e054",
+    "category": "typescript",
+    "topic": "核心问答",
+    "title": "说说对 TypeScript 中命名空间与模块的理解？区别？",
+    "tags": [
+      "typescript",
+      "已修订"
+    ],
+    "summary": "现代应用通常使用 ESM 文件模块，通过 import/export 建立显式依赖。namespace 仍有声明合并和旧式全局库描述等用途，但不应成为新应用默认的文件组织方式。",
+    "detail": "moduleDetection、package.json 和编译选项会影响文件是否作为模块处理，不能只凭“没有 import 就一定是全局脚本”判断所有项目。\n\n应用打包场景可考虑 bundler 解析模式，直接在 Node 运行则根据实际模块格式选择 Node 对应模式。不要用 namespace 包住已经是模块的文件来人为增加一层名字，也不要把 paths 当作运行时自动改写机制。",
+    "source": "https://www.typescriptlang.org/docs/handbook/modules/reference.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/typescript/namespace_module.md",
+    "reviewedAt": "2026-12-08",
+    "version": "TypeScript 7；兼顾 6.x 迁移"
+  },
+  {
+    "id": "web-interview-typescript-react-c0ac1be8",
+    "category": "typescript",
+    "topic": "核心问答",
+    "title": "说说如何在 React 项目中应用 TypeScript？",
+    "tags": [
+      "typescript",
+      "已修订"
+    ],
+    "summary": "React + TypeScript 重点是组件 props、事件、ref 和状态模型。优先从已有 DOM 组件类型推导，减少重复声明，并使用联合类型表达不同状态的合法字段。",
+    "detail": "```tsx\nimport type { ComponentPropsWithRef } from \"react\"\nfunction Input(props: ComponentPropsWithRef<\"input\">) {\n  return <input {...props} />\n}\n```\n\n事件类型对应 currentTarget 的实际元素。useState(null) 需要明确后续值的类型范围；不要用非空断言掩盖初始化和卸载时的 null。React 19 ref 回调有清理返回值，要避免赋值表达式意外返回节点。",
+    "source": "https://react.dev/learn/typescript",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/typescript/react.md",
+    "reviewedAt": "2026-12-08",
+    "version": "TypeScript 7；兼顾 6.x 迁移"
+  },
+  {
+    "id": "web-interview-typescript-vue-823838da",
+    "category": "typescript",
+    "topic": "核心问答",
+    "title": "说说如何在Vue项目中应用TypeScript？",
+    "tags": [
+      "typescript",
+      "已修订"
+    ],
+    "summary": "Vue 3 使用单文件组件与 script setup 的 TypeScript 支持描述 props、emits、模板 ref 和组合式函数，不需要以类组件装饰器作为主要开发方式。",
+    "detail": "```vue\n<script setup lang=\"ts\">\ndefineProps<{ title: string }>()\nconst emit = defineEmits<{ save: [id: string] }>()\n</script>\n```\n\n用 vue-tsc 检查模板与脚本类型，并核对它与所选 TypeScript 版本的兼容性。类型声明不能代替服务端数据校验；模板 ref 在挂载前或条件卸载后可能为 null。复杂共享状态优先让接口边界清晰，而不是用断言跳过检查。",
+    "source": "https://vuejs.org/guide/typescript/overview.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/typescript/vue.md",
+    "reviewedAt": "2026-12-08",
+    "version": "TypeScript 7；兼顾 6.x 迁移"
+  },
+  {
+    "id": "web-interview-webpack-loader-fe7e9318",
+    "category": "webpack",
+    "topic": "核心问答",
+    "title": "Webpack 5 的 Loader 与 Asset Modules 如何分工？",
+    "tags": [
+      "webpack",
+      "已修订"
+    ],
+    "summary": "Loader 转换模块源内容，例如编译 TS、处理 CSS 导入；Webpack 5 的普通图片、字体等资源可直接使用 Asset Modules，不必默认安装 file-loader/url-loader。",
+    "detail": "```js\nmodule: { rules: [\n  { test: /\\.png$/i, type: \"asset/resource\" },\n  { test: /\\.svg$/i, type: \"asset/source\" }\n] }\n```\n\nasset/resource 输出文件，asset/inline 内联，asset/source 导出文本，asset 按阈值选择。内联会增加 JS/CSS 体积，不应把所有资源都转为 base64。规则重叠时检查资源是否被重复处理。",
+    "source": "https://webpack.js.org/guides/asset-modules/",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/webpack/Loader.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Webpack 5"
+  },
+  {
+    "id": "web-interview-webpack-plugin-57b4a9e7",
+    "category": "webpack",
+    "topic": "核心问答",
+    "title": "说说webpack中常见的Plugin？解决了什么问题？",
+    "tags": [
+      "webpack",
+      "已修订"
+    ],
+    "summary": "Plugin 通过编译生命周期钩子参与整个构建，可生成 HTML、定义编译期常量、抽取 CSS 或分析产物。它的作用范围通常比单模块 Loader 更广。",
+    "detail": "插件应与构建模式和 Webpack 版本匹配。内建 output.clean 可清理输出，DefinePlugin 做源码替换而不是运行时环境变量注入；替换字符串时要正确编码。\n\n编写插件时使用当前文档的 compiler/compilation 钩子，处理异步回调和错误传播。不要复制依赖旧 hooks API 的插件实现，也不要在客户端常量中嵌入服务端密钥。",
+    "source": "https://webpack.js.org/concepts/plugins/",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/webpack/Plugin.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Webpack 5"
+  },
+  {
+    "id": "web-interview-webpack-hmr-1e89323a",
+    "category": "webpack",
+    "topic": "核心问答",
+    "title": "说说webpack的热更新是如何做到的？原理是什么？",
+    "tags": [
+      "webpack",
+      "已修订"
+    ],
+    "summary": "HMR 在运行中的应用替换受影响模块，通过模块接受边界与清理逻辑尽量保留状态。无法安全接受更新时会回退为整页刷新。",
+    "detail": "开发服务器通知更新，客户端下载更新信息和代码，运行时沿模块依赖寻找可接受边界。React/Vue 集成再处理组件身份与局部状态。\n\n模块自建的监听器、连接和副作用需要在 dispose 阶段清理。HMR 是开发能力，不是生产环境自动热升级所有客户端；生产部署仍需处理版本和缓存一致性。",
+    "source": "https://webpack.js.org/concepts/hot-module-replacement/",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/webpack/HMR.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Webpack 5"
+  },
+  {
+    "id": "web-interview-webpack-performance-111b3ba2",
+    "category": "webpack",
+    "topic": "核心问答",
+    "title": "说说如何借助webpack来优化前端性能？",
+    "tags": [
+      "webpack",
+      "已修订"
+    ],
+    "summary": "产物优化关注下载体积、缓存、解析执行和按需加载。使用生产模式、正确 Tree Shaking、动态 import 与 SplitChunks，再通过分析报告验证真实收益。",
+    "detail": "稳定内容哈希文件名配合长期缓存，HTML 使用适当的更新策略。CSS、图片和字体的成本可能比业务 JS 更高，需要一起分析。\n\n拆包过细会增加加载协调成本，过大的公共包又会拖慢首次进入。发布时保留仍被旧页面引用的 chunk 或提供恢复机制，避免部署后动态导入立即失败。",
+    "source": "https://webpack.js.org/guides/code-splitting/",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/webpack/performance.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Webpack 5"
+  },
+  {
+    "id": "web-interview-webpack-improve-build-6e9c6b5f",
+    "category": "webpack",
+    "topic": "核心问答",
+    "title": "如何提高webpack的构建速度？",
+    "tags": [
+      "webpack",
+      "已修订"
+    ],
+    "summary": "构建速度先区分冷启动、增量重建和生产优化耗时。Webpack 5 的持久化缓存、缩小转换范围和避免重复工作通常比先引入 DLL 更直接。",
+    "detail": "```js\ncache: {\n  type: \"filesystem\",\n  buildDependencies: { config: [__filename] }\n}\n```\n\n该示例使用 CommonJS 配置；ESM 配置应自行获取文件路径。缓存需覆盖影响结果的配置与依赖，CI 中还需合理缓存键。线程池有启动和通信成本，只有足够重的转换才值得并行；先测量再配置。",
+    "source": "https://webpack.js.org/configuration/cache/",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/webpack/improve_build.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Webpack 5"
+  },
+  {
+    "id": "web-interview-webpack-rollup-parcel-snowpack-vite-f8a82b90",
+    "category": "webpack",
+    "topic": "核心问答",
+    "title": "Webpack、Vite 与其他构建工具如何选型？",
+    "tags": [
+      "webpack",
+      "已修订"
+    ],
+    "summary": "构建工具应按现有插件生态、开发反馈、库或应用产物、迁移成本选择，而不是只比较一次空项目构建时间。Vite 是开发与构建工具链，底层引擎会随版本变化。",
+    "detail": "Vite 8 使用 Rolldown 统一打包能力；不能继续用“Vite 永远是 esbuild + Rollup”描述当前版本。Webpack 适合成熟插件与复杂既有工程，Rollup 仍常用于库构建，Rspack 提供另一种兼容生态方向。\n\n迁移要验证插件钩子、模块解析、CSS、SSR 和产物行为。旧工具可作为历史背景，但新选型应先检查维护状态，不把历史工具列表当成当前推荐。",
+    "source": "https://vite.dev/blog/announcing-vite8",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/webpack/Rollup_Parcel_snowpack_Vite.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Webpack 5"
+  },
+  {
+    "id": "web-interview-http-http-https-82057568",
+    "category": "http",
+    "topic": "核心问答",
+    "title": "什么是HTTP? HTTP 和 HTTPS 的区别?",
+    "tags": [
+      "http",
+      "已修订"
+    ],
+    "summary": "HTTP 定义请求响应的应用层语义；HTTPS 在安全传输上承载 HTTP，提供对端认证、机密性和完整性保护。它不自动保证业务权限、输入安全或服务器本身可信。",
+    "detail": "HTTP/1.1 和 HTTP/2 通常运行于 TCP 连接之上；HTTP/3 使用基于 UDP 的 QUIC，不能把所有 HTTP 都说成 TCP。\n\n浏览器验证证书域名和信任链后建立安全连接，应用仍需处理认证、授权、缓存和错误。混合内容、错误证书和不安全重定向都可能破坏用户体验或安全属性。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/http/HTTP_HTTPS.md",
+    "reviewedAt": "2026-12-08",
+    "version": "HTTP 语义 RFC 9110 / HTTP/2 / HTTP/3"
+  },
+  {
+    "id": "web-interview-http-https-95f1c961",
+    "category": "http",
+    "topic": "核心问答",
+    "title": "为什么说HTTPS比HTTP安全? HTTPS是如何保证安全的？",
+    "tags": [
+      "http",
+      "已修订"
+    ],
+    "summary": "TLS 结合证书认证、密钥协商和对称加密保护传输。不能把整个过程简化为“服务器私钥加密，浏览器公钥解密”，签名与加密是不同用途。",
+    "detail": "TLS 1.3 常通过临时密钥交换协商流量密钥，证书与签名帮助验证服务器身份；后续数据使用高效的对称认证加密。具体握手还受恢复和协议协商影响。\n\n证书有效不表示网站业务可信，HTTPS 也不防止同源恶意脚本读取页面数据。不要记录会话密钥或凭证，正确处理证书续期、域名配置和安全重定向。",
+    "source": "https://www.rfc-editor.org/rfc/rfc8446.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/http/HTTPS.md",
+    "reviewedAt": "2026-12-08",
+    "version": "HTTP 语义 RFC 9110 / HTTP/2 / HTTP/3"
+  },
+  {
+    "id": "web-interview-http-udp-tcp-92bbf21f",
+    "category": "http",
+    "topic": "核心问答",
+    "title": "如何理解UDP 和 TCP? 区别? 应用场景?",
+    "tags": [
+      "http",
+      "已修订"
+    ],
+    "summary": "TCP 提供有序可靠字节流，UDP 提供独立数据报但不保证交付和顺序。应用可以在 UDP 上自行实现可靠性，QUIC 就是例子，因此 UDP 不等于只能丢包不处理。",
+    "detail": "TCP 不保留应用消息边界，一次 write 不对应一次 read；应用必须定义长度、分隔符或更高层协议。UDP 数据报也受 MTU、拥塞和网络策略影响。\n\n实时媒体、DNS 和 QUIC 的选择依赖延迟、可靠性与协议设计，不是“UDP 总更快”。浏览器前端通常通过 Fetch/WebSocket/WebRTC 等 API 使用传输能力，而不是直接操作任意 TCP/UDP 套接字。",
+    "source": "https://www.rfc-editor.org/rfc/rfc9000.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/http/UDP_TCP.md",
+    "reviewedAt": "2026-12-08",
+    "version": "HTTP 语义 RFC 9110 / HTTP/2 / HTTP/3"
+  },
+  {
+    "id": "web-interview-http-osi-9eb49fb7",
+    "category": "http",
+    "topic": "核心问答",
+    "title": "如何理解OSI七层模型?",
+    "tags": [
+      "http",
+      "已修订"
+    ],
+    "summary": "OSI 七层是理解网络职责的参考模型，从物理、链路、网络、传输到会话、表示、应用。实际互联网协议并不总与每层一一对应。",
+    "detail": "前端排障可以按域名解析、网络连通、传输握手、TLS、HTTP 和应用逻辑逐步定位，而不是仅背层级名称。TCP/IP 模型通常合并若干上层职责。\n\nTLS 或 QUIC 的位置要结合具体协议讨论；不要为了强行归层而误判 HTTP/3 使用 TCP。分层的价值在于区分故障与接口边界，而不是增加不必要的概念题。",
+    "source": "https://www.rfc-editor.org/rfc/rfc1122.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/http/OSI.md",
+    "reviewedAt": "2026-12-08",
+    "version": "HTTP 语义 RFC 9110 / HTTP/2 / HTTP/3"
+  },
+  {
+    "id": "web-interview-http-tcp-ip-7916db50",
+    "category": "http",
+    "topic": "核心问答",
+    "title": "如何理解TCP/IP协议?",
+    "tags": [
+      "http",
+      "已修订"
+    ],
+    "summary": "TCP/IP 协议族通过链路、互联网、传输和应用层分工完成端到端通信。IP 负责寻址与转发，TCP/UDP 提供不同传输能力，HTTP/DNS 等实现应用语义。",
+    "detail": "可靠性不是 IP 自带的保证，应用仍可能经历丢包、重排、超时和连接中断。代理、NAT、CDN 和连接复用会影响实际路径，不能把浏览器到服务器想成一条固定直连。\n\n前端关注可观察的请求时序、状态码、错误和重试边界。需要区分 DNS 失败、TLS 失败、HTTP 错误与业务失败，避免都显示“网络错误”。",
+    "source": "https://www.rfc-editor.org/rfc/rfc1122.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/http/TCP_IP.md",
+    "reviewedAt": "2026-12-08",
+    "version": "HTTP 语义 RFC 9110 / HTTP/2 / HTTP/3"
+  },
+  {
+    "id": "web-interview-http-dns-15f80d91",
+    "category": "http",
+    "topic": "核心问答",
+    "title": "DNS协议 是什么？说说DNS 完整的查询过程?",
+    "tags": [
+      "http",
+      "已修订"
+    ],
+    "summary": "DNS 把域名映射到不同类型记录，解析通常由本地与递归解析器缓存协作完成。递归解析器可向根、顶级域与权威服务器逐步查询，但不是每次请求都完整重走。",
+    "detail": "A/AAAA 对应地址，CNAME 表达别名，TTL 影响缓存有效期。浏览器、操作系统和递归解析器可能各有缓存；还可能使用加密 DNS 传输。\n\nDNS 返回多个地址不代表浏览器按固定顺序尝试，连接策略与 IPv4/IPv6 可影响体验。域名切换要考虑缓存传播和旧服务存活，不能期待修改记录后所有用户瞬时更新。",
+    "source": "https://www.rfc-editor.org/rfc/rfc1034.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/http/DNS.md",
+    "reviewedAt": "2026-12-08",
+    "version": "HTTP 语义 RFC 9110 / HTTP/2 / HTTP/3"
+  },
+  {
+    "id": "web-interview-http-cdn-41b50323",
+    "category": "http",
+    "topic": "核心问答",
+    "title": "如何理解CDN？说说实现原理？",
+    "tags": [
+      "http",
+      "已修订"
+    ],
+    "summary": "CDN 在靠近用户的节点提供资源，缓存命中时减少回源与延迟。实际收益取决于缓存键、失效规则、内容分布和网络路径。",
+    "detail": "带内容哈希的静态资源适合长缓存，HTML 与动态数据要制定独立策略。缓存键必须考虑影响响应的查询参数、请求头和用户维度，避免把个性化内容共享给其他用户。\n\n回源失败、缓存穿透和刷新延迟都需要观测。配置了 CDN 不意味着所有请求都可缓存，也不意味着无需处理源站容量、授权和缓存清除。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/http/CDN.md",
+    "reviewedAt": "2026-12-08",
+    "version": "HTTP 语义 RFC 9110 / HTTP/2 / HTTP/3"
+  },
+  {
+    "id": "web-interview-http-1-0-1-1-2-0-feef428a",
+    "category": "http",
+    "topic": "核心问答",
+    "title": "HTTP/1.1、HTTP/2、HTTP/3 有什么区别？",
+    "tags": [
+      "http",
+      "已修订"
+    ],
+    "summary": "HTTP/1.1 改善持久连接等能力；HTTP/2 使用二进制帧、多路复用与头部压缩；HTTP/3 将 HTTP 映射到 QUIC，降低不同流之间由传输丢包造成的阻塞。",
+    "detail": "HTTP/2 多流仍共享 TCP 有序字节流，一个丢失片段可能阻塞后续交付；QUIC 的流独立可靠交付减少这种跨流影响，但仍共享拥塞与连接资源。\n\n不要把 HTTP/2 Server Push 当作浏览器优化的默认推荐；缓存、预加载和资源优先级仍需实际测量。升级协议不会消除服务器慢查询、巨型脚本或渲染阻塞。",
+    "source": "https://www.rfc-editor.org/rfc/rfc9114.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/http/1.0_1.1_2.0.md",
+    "reviewedAt": "2026-12-08",
+    "version": "HTTP 语义 RFC 9110 / HTTP/2 / HTTP/3"
+  },
+  {
+    "id": "web-interview-http-status-67ad9fb7",
+    "category": "http",
+    "topic": "核心问答",
+    "title": "说说 HTTP 常见的状态码有哪些，适用场景？",
+    "tags": [
+      "http",
+      "已修订"
+    ],
+    "summary": "状态码描述 HTTP 层结果：2xx 成功，3xx 重定向或缓存相关控制，4xx 请求侧问题，5xx 服务端失败。具体语义比只判断第一位更重要。",
+    "detail": "201 表示创建，204 无响应正文；304 用于条件请求复用缓存；401 通常需认证，403 表示拒绝访问；429 表示限流并可配合 Retry-After。307/308 保持请求方法，不能和所有其他重定向混用。\n\n前端还需校验业务响应结构。重试应结合方法幂等性与错误类型，不能收到任何 5xx 都无限重发创建请求。",
+    "source": "https://www.rfc-editor.org/rfc/rfc9110.html#name-status-codes",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/http/status.md",
+    "reviewedAt": "2026-12-08",
+    "version": "HTTP 语义 RFC 9110 / HTTP/2 / HTTP/3"
+  },
+  {
+    "id": "web-interview-http-get-post-ad2aff2e",
+    "category": "http",
+    "topic": "核心问答",
+    "title": "说一下 GET 和 POST 的区别？",
+    "tags": [
+      "http",
+      "已修订"
+    ],
+    "summary": "GET 请求获取资源表示，语义上安全且幂等；POST 让目标资源按自身语义处理提交内容，通常不保证幂等。区别首先是协议语义，而不是固定的包数量。",
+    "detail": "GET 可以被缓存，POST 也有规范允许的缓存条件但实际支持不同。URL 和请求体大小限制由实现与部署决定，不是 GET 固定只能 2 KB、POST 无限。\n\nPOST 不因参数不在地址栏就天然安全，两者都需 HTTPS 和正确授权。GET 请求体没有通用定义语义，浏览器 Fetch 不允许为 GET/HEAD 设置 body。Expect:100-continue 不是所有 POST 的固定两阶段流程。",
+    "source": "https://www.rfc-editor.org/rfc/rfc9110.html#name-method-definitions",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/http/GET_POST.md",
+    "reviewedAt": "2026-12-08",
+    "version": "HTTP 语义 RFC 9110 / HTTP/2 / HTTP/3"
+  },
+  {
+    "id": "web-interview-http-headers-4cc22b67",
+    "category": "http",
+    "topic": "核心问答",
+    "title": "说说 HTTP 常见的请求头有哪些? 作用？",
+    "tags": [
+      "http",
+      "已修订"
+    ],
+    "summary": "请求头与响应头表达内容协商、缓存、认证、连接和安全策略。理解时要区分客户端意图、服务端选择以及浏览器允许脚本设置的范围。",
+    "detail": "Accept 描述可接受表示，Content-Type 描述实际正文类型；Authorization 携带认证信息；Cache-Control、ETag 和 Vary 共同影响缓存。某些头由浏览器管理，前端不能任意覆盖。\n\nCORS 响应头是服务器给浏览器的访问许可，不是前端加一个请求头就能解除限制。Cookie、跨源凭证和缓存用户隔离需要一起设计，避免泄露身份信息。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/http/headers.md",
+    "reviewedAt": "2026-12-08",
+    "version": "HTTP 语义 RFC 9110 / HTTP/2 / HTTP/3"
+  },
+  {
+    "id": "web-interview-http-after-url-9e5062ff",
+    "category": "http",
+    "topic": "核心问答",
+    "title": "说说地址栏输入 URL 敲下回车后发生了什么？",
+    "tags": [
+      "http",
+      "已修订"
+    ],
+    "summary": "浏览器解析 URL、决定导航与缓存策略、建立或复用连接，获取响应后解析 HTML 并加载依赖，经过样式、布局、绘制等步骤展示页面。实际路径可能被缓存或 Service Worker 改写。",
+    "detail": "DNS、TCP/TLS 或 QUIC 握手不一定每次都发生：已有连接可复用，HTTP/3 不使用 TCP。重定向、缓存验证与优先级也会改变请求瀑布。\n\n脚本可阻塞解析或占用主线程，CSS、字体与图片影响呈现；DOMContentLoaded、load 和 LCP 表达不同事件与体验。使用网络和性能面板还原当前页面，而不是背一条唯一顺序。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/http/after_url.md",
+    "reviewedAt": "2026-12-08",
+    "version": "HTTP 语义 RFC 9110 / HTTP/2 / HTTP/3"
+  },
+  {
+    "id": "web-interview-http-handshakes-waves-5f3df695",
+    "category": "http",
+    "topic": "核心问答",
+    "title": "说说TCP为什么需要三次握手和四次挥手？",
+    "tags": [
+      "http",
+      "已修订"
+    ],
+    "summary": "TCP 建连通过交换序列号与确认建立双向连接状态，典型是三次握手。关闭的两个方向可独立完成，因此常见四个报文步骤，但不保证每次都恰好四个包。",
+    "detail": "ACK 和 FIN 可能合并，异常断开可能用 RST；TIME_WAIT 等状态用于处理旧报文与关闭可靠性。握手不是为了传输 HTTP 请求体，不能与 GET/POST 的包数量混淆。\n\n应用看到连接关闭仍需判断业务操作是否已提交，超时重试要依靠幂等设计。TCP 的传输可靠性不等于端到端业务只执行一次。",
+    "source": "https://www.rfc-editor.org/rfc/rfc9293.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/http/handshakes_waves.md",
+    "reviewedAt": "2026-12-08",
+    "version": "HTTP 语义 RFC 9110 / HTTP/2 / HTTP/3"
+  },
+  {
+    "id": "web-interview-http-websocket-46517379",
+    "category": "http",
+    "topic": "核心问答",
+    "title": "说说对WebSocket的理解？应用场景？",
+    "tags": [
+      "http",
+      "已修订"
+    ],
+    "summary": "WebSocket 建立后提供双向消息通道，适合协作、在线状态和实时交互。连接成功只是开始，应用仍需处理认证、心跳、重连和消息顺序。",
+    "detail": "浏览器 WebSocket API 没有自动的消费背压机制，可观察 bufferedAmount 并限制发送队列。网络断开后用退避重连，通过序号或游标恢复，不能盲目重放所有写操作。\n\n单向 AI 文本生成通常也可用 Fetch 流或 SSE，不必为“实时”一律使用 WebSocket。连接复用多个会话时明确消息归属、权限与资源上限。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/API/WebSocket",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/http/WebSocket.md",
+    "reviewedAt": "2026-12-08",
+    "version": "HTTP 语义 RFC 9110 / HTTP/2 / HTTP/3"
+  },
+  {
+    "id": "web-interview-nodejs-nodejs-66622f30",
+    "category": "nodejs",
+    "topic": "核心问答",
+    "title": "说说你对 Node.js 的理解？优缺点？应用场景？",
+    "tags": [
+      "nodejs",
+      "已修订"
+    ],
+    "summary": "Node.js 是运行 JavaScript 的服务端与工具运行时，擅长通过事件驱动处理大量 I/O。JavaScript 主线程单次执行仍会被 CPU 密集任务阻塞，整个运行时并非只有一个线程。",
+    "detail": "文件和部分系统操作可使用 libuv 线程池，Worker Threads 可执行独立 JS 任务；多进程用于隔离与扩展。线程池不代表任意同步代码自动并行。\n\n选择当前受支持 LTS 并核对依赖要求。适合 API、BFF、构建工具和流服务；昂贵图像计算或大型模型处理应考虑 Worker、任务队列或专用服务。",
+    "source": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/NodeJS/nodejs.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Node.js 24 / 26 LTS"
+  },
+  {
+    "id": "web-interview-nodejs-global-57c33cb3",
+    "category": "nodejs",
+    "topic": "核心问答",
+    "title": "说说 Node.js 有哪些全局对象？",
+    "tags": [
+      "nodejs",
+      "已修订"
+    ],
+    "summary": "Node 提供 globalThis、process、Buffer，以及现代 Fetch、AbortController、Web Streams 等能力。require、module、__dirname 等是 CommonJS 模块环境提供的值，不是所有模块格式都共有的全局对象。",
+    "detail": "ESM 使用 import/export，并通过 import.meta 等能力获得模块信息；不要在浏览器共享代码里假设 process 或 Buffer 始终存在。\n\n原生 Fetch 仍需检查 response.ok、消费或取消正文并处理超时。可用的 API 取决于 Node 版本，编译时装了最新类型声明并不代表部署运行时具备相同能力。",
+    "source": "https://nodejs.org/api/globals.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/NodeJS/global.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Node.js 24 / 26 LTS"
+  },
+  {
+    "id": "web-interview-nodejs-process-f58ea120",
+    "category": "nodejs",
+    "topic": "核心问答",
+    "title": "说说对 Node 中的 process 的理解？有哪些常用方法？",
+    "tags": [
+      "nodejs",
+      "已修订"
+    ],
+    "summary": "process 提供进程参数、环境、退出状态和生命周期事件。环境变量通常是字符串，必须显式解析并验证，不能直接把字符串 false 当布尔假。",
+    "detail": "优雅关闭时先停止接受新请求，再等待有限时间完成在途工作并释放连接。process.exit 会立即终止，可能截断异步输出；正常流程可设置 exitCode 并让事件循环结束。\n\nprocess.nextTick 有特殊调度语义，递归使用可能饿死 I/O。普通微任务场景优先理解 queueMicrotask，不能把 nextTick 当作浏览器的下一帧或下一次计时器。",
+    "source": "https://nodejs.org/api/process.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/NodeJS/process.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Node.js 24 / 26 LTS"
+  },
+  {
+    "id": "web-interview-nodejs-fs-c1a9ee7e",
+    "category": "nodejs",
+    "topic": "核心问答",
+    "title": "说说对 Node 中的 fs模块的理解? 有哪些常用方法",
+    "tags": [
+      "nodejs",
+      "已修订"
+    ],
+    "summary": "fs 提供同步、回调和 Promise 风格文件 API。服务请求路径通常使用异步操作，避免同步读写阻塞其他连接；大型文件优先使用流。",
+    "detail": "```js\nimport { readFile } from \"node:fs/promises\"\nconst text = await readFile(path, \"utf8\")\n```\n\n必须处理不存在、权限不足和写入中断等错误。用户提供路径时校验最终解析位置，防止目录穿越；不要先 exists 再假设后续读取必成功。需要可靠替换文件时考虑临时文件、原子重命名与平台边界。",
+    "source": "https://nodejs.org/api/fs.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/NodeJS/fs.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Node.js 24 / 26 LTS"
+  },
+  {
+    "id": "web-interview-nodejs-buffer-30d22a0c",
+    "category": "nodejs",
+    "topic": "核心问答",
+    "title": "说说对 Node 中的 Buffer 的理解？应用场景？",
+    "tags": [
+      "nodejs",
+      "已修订"
+    ],
+    "summary": "Buffer 是 Node 中处理二进制字节的类型，常用于文件、网络与编码转换。Buffer.from 创建已有数据的表示，Buffer.alloc 分配已初始化空间。",
+    "detail": "字符串长度不等于编码后的字节长度，应使用 Buffer.byteLength。UTF-8 字符可能跨网络 chunk，逐片直接 toString 可能破坏字符，应使用流式解码。\n\nBuffer 的视图可能共享底层内存，修改子视图会影响原数据。allocUnsafe 的未初始化内容必须完整覆盖后才能输出，不应用它换取微小性能却泄露旧内存。",
+    "source": "https://nodejs.org/api/buffer.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/NodeJS/Buffer.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Node.js 24 / 26 LTS"
+  },
+  {
+    "id": "web-interview-nodejs-stream-5d375fa9",
+    "category": "nodejs",
+    "topic": "核心问答",
+    "title": "说说对 Node 中的 Stream 的理解？应用场景？",
+    "tags": [
+      "nodejs",
+      "已修订"
+    ],
+    "summary": "流按片段处理数据，降低全量缓冲的内存需求。背压让生产速度适应消费者，错误与取消需要沿整条管道传播。",
+    "detail": "```js\nimport { pipeline } from \"node:stream/promises\"\nimport { createReadStream, createWriteStream } from \"node:fs\"\nawait pipeline(createReadStream(src), createWriteStream(dest), { signal })\n```\n\nwrite 返回 false 时等待 drain，而不是继续无限累积。现代 Node 也有 Web Streams，但其接口与传统 Node streams 不完全相同，需要合适的转换适配；网络流 chunk 不对应业务消息边界。",
+    "source": "https://nodejs.org/api/stream.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/NodeJS/Stream.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Node.js 24 / 26 LTS"
+  },
+  {
+    "id": "web-interview-nodejs-eventemitter-969449bf",
+    "category": "nodejs",
+    "topic": "核心问答",
+    "title": "说说Node中的EventEmitter? 如何实现一个EventEmitter?",
+    "tags": [
+      "nodejs",
+      "已修订"
+    ],
+    "summary": "EventEmitter 在 emit 时按监听顺序同步调用对应监听器，适合进程内事件通知。它不是跨进程消息队列，也不会自动等待异步监听器完成。",
+    "detail": "使用 on/once 注册，off 移除同一个回调引用；生命周期结束时清理。未处理的 error 事件有特殊行为，必须设计错误通道。\n\n异步监听器拒绝不会天然变成发射方可 await 的失败，需明确捕获或采用支持结果的调用接口。大量监听器警告可能提示重复订阅，不应只调高上限掩盖问题。",
+    "source": "https://nodejs.org/api/events.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/NodeJS/EventEmitter.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Node.js 24 / 26 LTS"
+  },
+  {
+    "id": "web-interview-nodejs-event-loop-1f313611",
+    "category": "nodejs",
+    "topic": "核心问答",
+    "title": "说说对 Nodejs 中的事件循环机制理解?",
+    "tags": [
+      "nodejs",
+      "已修订"
+    ],
+    "summary": "Node 的事件循环包含 timers、poll、check 等阶段，另外有 nextTick 和 Promise 微任务处理。定时器、I/O 回调和 setImmediate 的顺序取决于注册位置与运行时环境。",
+    "detail": "从 libuv 1.45 / Node 20 起，定时器运行时机调整为 poll 之后，而不是前后都运行。不能把旧阶段图的固定输出直接推广到当前 Node。\n\n顶层 setTimeout(0) 与 setImmediate 不应依赖固定先后；I/O 回调中的行为又不同。ESM 顶层与 CommonJS 的微任务上下文也会影响示例顺序。避免递归 nextTick 或长同步计算阻塞 I/O。",
+    "source": "https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/NodeJS/event_loop.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Node.js 24 / 26 LTS"
+  },
+  {
+    "id": "web-interview-nodejs-require-order-8f30fba3",
+    "category": "nodejs",
+    "topic": "核心问答",
+    "title": "Node 如何解析 ESM、CommonJS 与包入口？",
+    "tags": [
+      "nodejs",
+      "已修订"
+    ],
+    "summary": "Node 模块解析要先区分内建模块、路径导入和包导入，再结合 CommonJS/ESM、扩展名与 package.json。不能只用“先文件再目录再 node_modules”覆盖现代解析。",
+    "detail": "包的 exports 可以限制公开入口并按 import/require 等条件选择目标；旧 main 仍需结合环境理解。type 决定普通 .js 的模块解释，.mjs/.cjs 可显式表达格式。\n\nTypeScript paths 不会让 Node 自动找到对应文件，构建器支持也不等于运行时支持。发布双格式包要测试实际消费方式，避免两套实例造成单例状态重复。",
+    "source": "https://nodejs.org/api/packages.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/NodeJS/require_order.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Node.js 24 / 26 LTS"
+  },
+  {
+    "id": "web-interview-nodejs-middleware-098b03ca",
+    "category": "nodejs",
+    "topic": "核心问答",
+    "title": "说说对中间件概念的理解，如何封装 node 中间件？",
+    "tags": [
+      "nodejs",
+      "已修订"
+    ],
+    "summary": "中间件在请求处理链中完成认证、日志、解析、路由或错误转换。Express 的 next 链与 Koa 的 await next 洋葱模型不同，不能混用控制流。",
+    "detail": "每个分支应明确继续、返回响应或抛出错误，避免 next 后继续二次写响应。异步错误传播需匹配框架版本，例如 Express 5 对返回 Promise 的拒绝有相应支持。\n\n通用中间件不应吞掉业务错误，日志要带请求 ID 并脱敏。请求体大小、身份恢复和授权应在消费业务数据之前完成。",
+    "source": "https://expressjs.com/en/guide/error-handling.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/NodeJS/middleware.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Node.js 24 / 26 LTS"
+  },
+  {
+    "id": "web-interview-nodejs-jwt-a6ea2b0c",
+    "category": "nodejs",
+    "topic": "核心问答",
+    "title": "如何实现jwt鉴权机制？说说你的思路",
+    "tags": [
+      "nodejs",
+      "已修订"
+    ],
+    "summary": "JWT 是声明的封装格式，签名令牌可验证完整性但通常不加密正文。验证方必须检查算法、签名、签发者、受众和有效期，不能只解码 payload 就信任用户身份。",
+    "detail": "会话可以采用 HttpOnly Cookie 或其他受控机制，选择要结合 XSS、CSRF、跨域和部署方式。不要默认把长期令牌放 localStorage，也不要把敏感数据放在可读 payload 中。\n\n短期访问令牌、刷新轮换、撤销和退出策略需要一起设计。资源授权仍在每次请求执行，拥有一个合法 JWT 不代表可以访问任意用户的数据。",
+    "source": "https://www.rfc-editor.org/rfc/rfc8725.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/NodeJS/jwt.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Node.js 24 / 26 LTS"
+  },
+  {
+    "id": "web-interview-nodejs-file-upload-21ea3de8",
+    "category": "nodejs",
+    "topic": "核心问答",
+    "title": "如何实现文件上传？说说你的思路",
+    "tags": [
+      "nodejs",
+      "已修订"
+    ],
+    "summary": "上传服务需限制大小、验证身份与文件用途，并把用户文件与应用可执行文件隔离。文件扩展名和客户端 Content-Type 都不能作为唯一信任依据。",
+    "detail": "大文件采用流式接收或签名直传对象存储，服务端仍须验证上传会话归属与最终资产状态。生成服务端文件名，防止目录穿越与覆盖现有文件。\n\n设置超时、配额、校验和及过期清理。预览 HTML/SVG/PDF 等内容需考虑主动内容风险；下载使用适当响应头和隔离域，不直接把上传目录当作可执行站点。",
+    "source": "https://nodejs.org/api/stream.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/NodeJS/file_upload.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Node.js 24 / 26 LTS"
+  },
+  {
+    "id": "web-interview-nodejs-paging-b42eeb58",
+    "category": "nodejs",
+    "topic": "核心问答",
+    "title": "如果让你来设计一个分页功能, 你会怎么设计? 前后端如何交互?",
+    "tags": [
+      "nodejs",
+      "已修订"
+    ],
+    "summary": "分页需要明确排序、过滤条件和续页方式。offset 简单且可跳页，但深分页和并发插入可能导致慢查询或重复遗漏；cursor 更适合连续列表。",
+    "detail": "用稳定排序键加唯一 ID 作为游标，服务端校验游标与查询条件是否一致，并限制 pageSize。返回 nextCursor/hasMore 比强制每次计算总数更适合大数据列表。\n\n前端切换筛选时重置游标并使旧请求失效，合并结果按 ID 去重。不要先把全表读入 Node 内存再 slice；数据库查询应直接限定所需范围并使用合适索引。",
+    "source": "https://www.postgresql.org/docs/current/queries-limit.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/NodeJS/paging.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Node.js 24 / 26 LTS"
+  },
+  {
+    "id": "web-interview-nodejs-performance-f471fe3b",
+    "category": "nodejs",
+    "topic": "核心问答",
+    "title": "Node性能如何进行监控以及优化？",
+    "tags": [
+      "nodejs",
+      "已修订"
+    ],
+    "summary": "Node 性能排查同时观察延迟分位数、吞吐、错误率、事件循环延迟、CPU 和内存。平均响应时间可能掩盖少量严重卡顿。",
+    "detail": "使用 perf_hooks、Inspector、CPU profile 和堆快照区分计算瓶颈、泄漏与慢 I/O。Worker Threads 适合足够重的 CPU 任务，不能代替数据库索引或网络超时。\n\n限制并发和队列长度，服务过载时明确拒绝而不是无限缓存。监控标签避免使用用户 ID 等高基数字段，日志与 trace 不记录凭证；优化后用同一负载模型验证。",
+    "source": "https://nodejs.org/api/perf_hooks.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/NodeJS/performance.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Node.js 24 / 26 LTS"
+  },
+  {
+    "id": "web-interview-git-version-control-c2fc4b27",
+    "category": "git",
+    "topic": "核心问答",
+    "title": "说说你对版本管理的理解？常用的版本管理工具有哪些？",
+    "tags": [
+      "git",
+      "已修订"
+    ],
+    "summary": "版本管理保存可追踪的变更历史，使协作、回退和比较成为可能。Git 使用分布式对象数据库和提交图，每个完整克隆通常包含本地历史。",
+    "detail": "提交应围绕可解释的变更组织，避免把格式化和业务修改混在一起。版本管理不代替备份、评审或测试，也不适合直接存储所有大型构建产物。\n\n理解集中式与分布式的差异即可，不必把已少用工具的命令清单当作前端面试主线。关注团队分支规则、追踪信息和恢复路径更有实际价值。",
+    "source": "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/git/Version%20control.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Git 2.x"
+  },
+  {
+    "id": "web-interview-git-git-e854c453",
+    "category": "git",
+    "topic": "核心问答",
+    "title": "说说你对Git的理解？",
+    "tags": [
+      "git",
+      "已修订"
+    ],
+    "summary": "Git 通过内容寻址对象保存文件内容、目录树与提交关系，分支是指向提交的可移动引用。它记录快照关系，而不是把分支当成一份独立目录复制。",
+    "detail": "提交包含树、父提交和元数据，修改提交会产生新的提交身份。暂存区决定下一次提交的内容，工作区可以同时保留其他未暂存修改。\n\n本地提交不自动同步到远端；fetch 获取对象和引用，push 尝试更新远端引用。理解这些边界比背一长串命令更容易安全处理冲突和回退。",
+    "source": "https://git-scm.com/book/en/v2/Git-Internals-Git-Objects",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/git/Git.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Git 2.x"
+  },
+  {
+    "id": "web-interview-git-fork-clone-branch-4ecea985",
+    "category": "git",
+    "topic": "核心问答",
+    "title": "说说Git中 fork, clone,branch这三个概念，有什么区别?",
+    "tags": [
+      "git",
+      "已修订"
+    ],
+    "summary": "clone 在本地创建仓库副本，branch 在同一仓库中创建提交引用，fork 通常是代码托管平台创建另一份仓库并记录来源关系的功能。",
+    "detail": "fork 不是 Git 核心命令，常用于没有上游写权限时贡献代码。克隆后可配置 origin 和 upstream，分别跟踪自己的远端与原仓库。\n\n新分支不复制所有文件历史，切换分支主要改变 HEAD 与工作区对应快照。合并请求属于协作平台流程，不等同于 Git 的本地 merge 操作。",
+    "source": "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/git/fork_clone_branch.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Git 2.x"
+  },
+  {
+    "id": "web-interview-git-command-02234f51",
+    "category": "git",
+    "topic": "核心问答",
+    "title": "说说Git常用的命令有哪些？",
+    "tags": [
+      "git",
+      "已修订"
+    ],
+    "summary": "日常流程先用 status/diff 确认变化，再 add 暂存、commit 记录、fetch 获取远端进展。switch 用于切换分支，restore 用于恢复文件内容；checkout 仍存在。",
+    "detail": "```sh\ngit status --short\ngit diff\ngit add src/example.ts\ngit diff --cached\ngit commit -m \"Update example\"\n```\n\nrestore、reset 和 clean 可能丢弃未提交内容，执行前明确目标和保留方式。不要习惯性全量 add 而忽略凭证、生成文件和不相关修改。查看日志时结合 graph 和具体文件 diff 理解变化。",
+    "source": "https://git-scm.com/docs",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/git/command.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Git 2.x"
+  },
+  {
+    "id": "web-interview-git-head-tree-index-240a3361",
+    "category": "git",
+    "topic": "核心问答",
+    "title": "说说Git 中 HEAD、工作树和索引之间的区别？",
+    "tags": [
+      "git",
+      "已修订"
+    ],
+    "summary": "HEAD 指向当前检出的分支或提交，索引即暂存区描述下一次提交，工作树是可编辑文件。三者不同，解释了为什么同一文件可以同时有已暂存和未暂存修改。",
+    "detail": "git diff 比较工作树与索引，git diff --cached 比较索引与 HEAD。提交只记录索引中的内容，不自动包含之后继续编辑的部分。\n\n分离 HEAD 时可以提交，但应创建分支保存可达引用。恢复文件或重置时先确定要改变引用、索引还是工作树，避免用一个强制命令同时覆盖所有层。",
+    "source": "https://git-scm.com/book/en/v2/Git-Tools-Reset-Demystified",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/git/HEAD_tree_index.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Git 2.x"
+  },
+  {
+    "id": "web-interview-git-git-pull-git-fetch-d276a4a1",
+    "category": "git",
+    "topic": "核心问答",
+    "title": "说说对git pull 和 git fetch 的理解？有什么区别？",
+    "tags": [
+      "git",
+      "已修订"
+    ],
+    "summary": "fetch 获取远端对象并更新远端跟踪引用，通常不修改当前工作树。pull 在 fetch 后按配置执行 merge 或 rebase，因此可能改变当前分支和工作树。",
+    "detail": "```sh\ngit fetch origin\ngit log --oneline --left-right HEAD...origin/main\n```\n\n先查看分歧再决定合并策略。pull --ff-only 只接受快进，适合避免意外合并提交；rebase 会重写本地提交身份。团队应明确默认策略，而不是遇到提示就随意设成全局配置。",
+    "source": "https://git-scm.com/docs/git-pull",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/git/git%20pull%20_git%20fetch.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Git 2.x"
+  },
+  {
+    "id": "web-interview-git-git-stash-a224d178",
+    "category": "git",
+    "topic": "核心问答",
+    "title": "说说你对git stash 的理解？应用场景？",
+    "tags": [
+      "git",
+      "已修订"
+    ],
+    "summary": "stash 暂存工作区和索引修改，便于临时切换任务；默认不包含未跟踪文件，必要时使用 -u。新代码示例使用 stash push，而不是旧 stash save。",
+    "detail": "```sh\ngit stash push -u -m \"unfinished search\"\ngit stash list\ngit stash show -p stash@{0}\ngit stash apply stash@{0}\n```\n\napply 保留条目，pop 在成功应用后删除条目；冲突时先检查状态，不要重复应用。stash 不适合作长期备份，重要工作最好形成明确分支提交。多个持续任务可以使用 worktree 减少来回隐藏工作。",
+    "source": "https://git-scm.com/docs/git-stash",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/git/git%20stash.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Git 2.x"
+  },
+  {
+    "id": "web-interview-git-git-rebase-git-merge-035232da",
+    "category": "git",
+    "topic": "核心问答",
+    "title": "说说你对git rebase 和 git merge的理解？区别？",
+    "tags": [
+      "git",
+      "已修订"
+    ],
+    "summary": "merge 把两条历史汇合并保留分支关系；rebase 把提交重新应用到新的基点，产生新的提交身份。选择取决于团队历史策略与是否已被他人依赖。",
+    "detail": "已共享分支不要未经协调重写历史。rebase 冲突时逐步解决并 continue，也可以 abort 回到开始前；不要把丢失的更改简单用 ours/theirs 覆盖。\n\n确实需要推送重写后的个人分支时，force-with-lease 比无条件 force 更能发现远端变化，但仍需要理解租约基准，不能当作不会丢数据的保证。",
+    "source": "https://git-scm.com/docs/git-rebase",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/git/git%20rebase_%20git%20merge.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Git 2.x"
+  },
+  {
+    "id": "web-interview-git-conflict-b007d104",
+    "category": "git",
+    "topic": "核心问答",
+    "title": "说说 git 发生冲突的场景？如何解决？",
+    "tags": [
+      "git",
+      "已修订"
+    ],
+    "summary": "冲突表示 Git 无法自动决定如何组合变更，常见于 merge、rebase、cherry-pick 和 stash 应用。解决目标是保留正确行为，不只是删掉冲突标记。",
+    "detail": "查看 status 与冲突文件，理解双方修改意图，编辑最终内容后暂存，再继续对应操作。运行相关测试，尤其注意导入、类型和配置的跨文件关联。\n\nours/theirs 的含义与操作上下文有关，rebase 时尤其容易误判。无法确认时先保留现场或 abort，避免用整体选边覆盖必要逻辑。",
+    "source": "https://git-scm.com/docs/git-merge",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/git/conflict.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Git 2.x"
+  },
+  {
+    "id": "web-interview-git-git-reset-git-revert-ff34a413",
+    "category": "git",
+    "topic": "核心问答",
+    "title": "说说你对git reset 和 git revert 的理解？区别？",
+    "tags": [
+      "git",
+      "已修订"
+    ],
+    "summary": "reset 移动引用并可按模式改变索引和工作树；revert 创建一个反向变更提交。共享历史通常更适合 revert，本地整理可按需 reset。",
+    "detail": "soft 保留索引与工作树，mixed 重置索引，hard 还会覆盖相关工作树内容。执行 hard 前必须确认未提交内容已有保留。\n\nrevert 合并提交需要明确主线父提交；它不是简单“删除历史”。reflog 有助于找回近期引用移动，但未提交文件和已清理对象不保证可恢复。",
+    "source": "https://git-scm.com/docs/git-reset",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/git/git%20reset_%20git%20revert.md",
+    "reviewedAt": "2026-12-08",
+    "version": "Git 2.x"
+  },
+  {
+    "id": "web-interview-algorithm-algorithm-65795099",
+    "category": "algorithm",
+    "topic": "核心问答",
+    "title": "说说你对算法的理解？应用场景？",
+    "tags": [
+      "algorithm",
+      "已修订"
+    ],
+    "summary": "算法是解决问题的明确步骤，评价包括正确性、时间、空间和适用条件。前端算法常出现在检索、布局、缓存、树遍历和任务调度中。",
+    "detail": "先定义输入、输出和边界，再选择数据结构。例如目录定位可利用有序锚点二分查找，画布选区可用空间索引，工作流可用拓扑排序。\n\n不要只比较渐近复杂度，数据规模、常数、内存和浏览器主线程预算也重要。正确处理空输入、重复值、循环引用与异常规模，再测量真实场景。",
+    "source": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/algorithm/Algorithm.md",
+    "reviewedAt": "2026-12-08",
+    "version": "通用算法；示例使用现代 JavaScript"
+  },
+  {
+    "id": "web-interview-algorithm-time-space-1e683a7a",
+    "category": "algorithm",
+    "topic": "核心问答",
+    "title": "说说你对算法中时间复杂度，空间复杂度的理解？如何计算？",
+    "tags": [
+      "algorithm",
+      "已修订"
+    ],
+    "summary": "时间复杂度描述操作次数随输入规模增长的趋势，空间复杂度描述额外存储增长。要说明最坏、平均或摊还情况，不能只给一个脱离条件的 O 记号。",
+    "detail": "循环嵌套不一定就是平方：双指针若各自只前进 n 次可为 O(n)。递归空间包含调用栈，返回数组和临时切片也要计入。\n\n例如选择排序比较次数为 n(n-1)/2，因此是 O(n²)。哈希表通常讨论期望性能，动态数组追加常讨论摊还成本；具体语言容器的规范未必承诺某个精确实现。",
+    "source": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/algorithm/time_space.md",
+    "reviewedAt": "2026-12-08",
+    "version": "通用算法；示例使用现代 JavaScript"
+  },
+  {
+    "id": "web-interview-algorithm-structure-a27d92f5",
+    "category": "algorithm",
+    "topic": "核心问答",
+    "title": "说说你对数据结构的理解？有哪些？区别？",
+    "tags": [
+      "algorithm",
+      "已修订"
+    ],
+    "summary": "数据结构决定数据的组织与访问代价。数组适合索引访问，链表适合已知节点处调整链接，Map/Set 适合键查找，树和图表达层级与关系。",
+    "detail": "JS 的 Array、Map、Set 是语言层容器，不能把它们的所有内部实现当作规范承诺。普通对象适合固定记录，动态键映射通常用 Map 更清晰。\n\n先列出高频操作：查找、插入、排序、遍历还是区间查询，再选结构。画布节点可用 ID Map 管理身份，同时额外维护空间索引，避免一种结构承担全部用途。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Keyed_collections",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/algorithm/structure.md",
+    "reviewedAt": "2026-12-08",
+    "version": "通用算法；示例使用现代 JavaScript"
+  },
+  {
+    "id": "web-interview-algorithm-stack-queue-5bedc7b1",
+    "category": "algorithm",
+    "topic": "核心问答",
+    "title": "说说你对栈、队列的理解？应用场景？",
+    "tags": [
+      "algorithm",
+      "已修订"
+    ],
+    "summary": "栈后进先出，适合调用历史和 DFS；队列先进先出，适合 BFS 与任务排队。实现时要考虑出队操作的实际成本，而不只考虑语义。",
+    "detail": "```js\nconst queue = [root]\nlet head = 0\nwhile (head < queue.length) {\n  const node = queue[head++]\n  queue.push(...node.children)\n}\n```\n\n这是有限树遍历示例；图需要 visited，超多子节点应逐个入队避免参数上限。长期队列要回收已消费槽位或使用环形缓冲，不能让 head 前进但底层数组无限增长。",
+    "source": "https://opendsa-server.cs.vt.edu/ODSA/Books/Everything/html/Queue.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/algorithm/stack_queue.md",
+    "reviewedAt": "2026-12-08",
+    "version": "通用算法；示例使用现代 JavaScript"
+  },
+  {
+    "id": "web-interview-algorithm-linked-list-cfdff112",
+    "category": "algorithm",
+    "topic": "核心问答",
+    "title": "说说你对链表的理解？常见的操作有哪些？",
+    "tags": [
+      "algorithm",
+      "已修订"
+    ],
+    "summary": "链表通过节点引用串联数据，访问第 k 项通常需要遍历。已知节点和必要前驱时可在 O(1) 调整链接，但“先查找再插入”的总成本不能忽略查找。",
+    "detail": "单链表删除目标通常需要前驱，双链表能更方便地双向调整但增加引用与维护成本。处理头尾、空链表和只有一个节点的边界。\n\nLRU 常把双链表与 Map 组合：Map 定位节点，链表维护使用顺序。JS 对象节点有分配与 GC 成本，不应仅因理论插入快就替代所有数组。",
+    "source": "https://opendsa-server.cs.vt.edu/ODSA/Books/Everything/html/ListLinked.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/algorithm/Linked%20List.md",
+    "reviewedAt": "2026-12-08",
+    "version": "通用算法；示例使用现代 JavaScript"
+  },
+  {
+    "id": "web-interview-algorithm-set-c1c3e3c2",
+    "category": "algorithm",
+    "topic": "核心问答",
+    "title": "说说你对集合的理解？常见的操作有哪些？",
+    "tags": [
+      "algorithm",
+      "已修订"
+    ],
+    "summary": "集合关注成员关系与唯一性，常见操作有并、交、差和子集判断。JavaScript Set 按值或对象身份去重，不按对象字段做深比较。",
+    "detail": "```js\nconst intersection = new Set([...a].filter(value => b.has(value)))\n```\n\n较大集合应遍历较小一方来减少判断；对象记录通常先按稳定 ID 建集合。现代 Set 还提供集合运算方法，但使用前检查目标运行时。不要把数学集合的无序概念与 JS Set 保留插入顺序的迭代行为混淆。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/algorithm/set.md",
+    "reviewedAt": "2026-12-08",
+    "version": "通用算法；示例使用现代 JavaScript"
+  },
+  {
+    "id": "web-interview-algorithm-tree-5a65fe83",
+    "category": "algorithm",
+    "topic": "核心问答",
+    "title": "说说你对树的理解？相关的操作有哪些？",
+    "tags": [
+      "algorithm",
+      "已修订"
+    ],
+    "summary": "树表达无环的层级关系，常见遍历是 DFS 与 BFS。二叉搜索树按键组织左右子树，但普通树和普通二叉树并不保证有序或平衡。",
+    "detail": "DFS 适合递归或显式栈处理目录，BFS 适合按层展开。树高决定查找成本；未平衡的搜索树可能退化为链表，不能总写 O(log n)。\n\n前端从外部数据构造树时校验重复 ID、缺失父节点和环。深层结构应考虑迭代实现，避免递归栈溢出；渲染大量树节点还需要折叠或窗口化。",
+    "source": "https://opendsa-server.cs.vt.edu/ODSA/Books/Everything/html/BinaryTree.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/algorithm/tree.md",
+    "reviewedAt": "2026-12-08",
+    "version": "通用算法；示例使用现代 JavaScript"
+  },
+  {
+    "id": "web-interview-algorithm-heap-32bd351b",
+    "category": "algorithm",
+    "topic": "核心问答",
+    "title": "说说你对堆的理解？如何实现？应用场景？",
+    "tags": [
+      "algorithm",
+      "已修订"
+    ],
+    "summary": "二叉堆是满足父子优先级关系的完全二叉树，可用数组存储。最小堆快速取得最小元素，适合优先队列、任务调度与 Top K。",
+    "detail": "零基数组中子节点位置为 2i+1 和 2i+2。插入通过上浮、删除堆顶通过下沉，通常 O(log n)；查看堆顶 O(1)，自底向上建堆 O(n)。\n\n堆只保证局部父子顺序，不是完整排序数组。维护 Top K 可使用容量为 K 的堆；若优先级相同还需稳定顺序，可以加入递增序号作为次级比较键。",
+    "source": "https://opendsa-server.cs.vt.edu/ODSA/Books/Everything/html/Heaps.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/algorithm/Heap.md",
+    "reviewedAt": "2026-12-08",
+    "version": "通用算法；示例使用现代 JavaScript"
+  },
+  {
+    "id": "web-interview-algorithm-graph-6c32b9b4",
+    "category": "algorithm",
+    "topic": "核心问答",
+    "title": "说说你对图的理解？相关操作有哪些？",
+    "tags": [
+      "algorithm",
+      "已修订"
+    ],
+    "summary": "图由顶点和边表达关系，可有向或无向、带权或无权。邻接表通常适合稀疏图，邻接矩阵适合密集连接或频繁判断边存在的场景。",
+    "detail": "遍历需维护 visited，避免环导致无限循环。DAG 工作流可拓扑排序，发现不能处理的剩余节点说明存在环或输入问题。\n\nBFS 求无权图最短路径，Dijkstra 要求边权非负，不能对所有带权问题套用。画布连线只是视觉数据，执行前还需要校验端口、依赖、权限与资源限制。",
+    "source": "https://opendsa-server.cs.vt.edu/ODSA/Books/Everything/html/GraphIntro.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/algorithm/graph.md",
+    "reviewedAt": "2026-12-08",
+    "version": "通用算法；示例使用现代 JavaScript"
+  },
+  {
+    "id": "web-interview-algorithm-sort-4c7f1b8e",
+    "category": "algorithm",
+    "topic": "核心问答",
+    "title": "说说常见的排序算法有哪些？区别？",
+    "tags": [
+      "algorithm",
+      "已修订"
+    ],
+    "summary": "排序算法要比较时间、额外空间、稳定性与是否原地。稳定性表示相等键的相对顺序保持，不等于“多次排序结果总相同”。",
+    "detail": "插入排序适合小规模或接近有序数据；归并排序稳定且通常 O(n log n)，但需要额外空间；快速排序平均高效但最坏 O(n²)。\n\n现代 JS Array.sort 要求稳定，但具体算法与复杂度由引擎实现；它会修改原数组且默认按字符串比较。应用代码优先内建排序与正确比较函数，教学手写主要用于理解权衡。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/algorithm/sort.md",
+    "reviewedAt": "2026-12-08",
+    "version": "通用算法；示例使用现代 JavaScript"
+  },
+  {
+    "id": "web-interview-algorithm-bubblesort-0a8d9ba4",
+    "category": "algorithm",
+    "topic": "核心问答",
+    "title": "说说你对冒泡排序的理解？如何实现？应用场景？",
+    "tags": [
+      "algorithm",
+      "已修订"
+    ],
+    "summary": "冒泡排序通过相邻比较把当前较大值逐步移动到末尾。通常时间 O(n²)，额外空间 O(1)；仅在严格大于时交换可以保持稳定。",
+    "detail": "```js\nfunction bubbleSort(input) {\n  const a = [...input]\n  for (let end = a.length - 1; end > 0; end--) {\n    let changed = false\n    for (let i = 0; i < end; i++) {\n      if (a[i] > a[i + 1]) {\n        [a[i], a[i + 1]] = [a[i + 1], a[i]]\n        changed = true\n      }\n    }\n    if (!changed) break\n  }\n  return a\n}\n```\n\n示例为避免修改输入复制了数组，因此函数整体额外空间是 O(n)；原地交换部分才是 O(1)。没有交换时提前结束，已排序输入可降至 O(n)。",
+    "source": "https://opendsa-server.cs.vt.edu/ODSA/Books/Everything/html/BubbleSort.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/algorithm/bubbleSort.md",
+    "reviewedAt": "2026-12-08",
+    "version": "通用算法；示例使用现代 JavaScript"
+  },
+  {
+    "id": "web-interview-algorithm-selectionsort-f9bfb591",
+    "category": "algorithm",
+    "topic": "核心问答",
+    "title": "说说你对选择排序的理解？如何实现？应用场景？",
+    "tags": [
+      "algorithm",
+      "已修订"
+    ],
+    "summary": "选择排序每轮找到剩余区间的最小值并交换到前面。比较次数为 n(n-1)/2，时间 O(n²)，原地实现额外空间 O(1)，普通交换版本不稳定。",
+    "detail": "```js\nfunction selectionSort(a) {\n  for (let i = 0; i < a.length - 1; i++) {\n    let min = i\n    for (let j = i + 1; j < a.length; j++)\n      if (a[j] < a[min]) min = j\n    if (min !== i) [a[i], a[min]] = [a[min], a[i]]\n  }\n  return a\n}\n```\n\n交换次数较少不代表整体更快，比较次数仍是平方级。示例会修改输入，调用者需要明确这一契约。",
+    "source": "https://opendsa-server.cs.vt.edu/ODSA/Books/Everything/html/SelectionSort.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/algorithm/selectionSort.md",
+    "reviewedAt": "2026-12-08",
+    "version": "通用算法；示例使用现代 JavaScript"
+  },
+  {
+    "id": "web-interview-algorithm-insertionsort-d61b9923",
+    "category": "algorithm",
+    "topic": "核心问答",
+    "title": "说说你对插入排序的理解？如何实现？应用场景？",
+    "tags": [
+      "algorithm",
+      "已修订"
+    ],
+    "summary": "插入排序维护一个有序前缀，把新元素插到合适位置。接近有序时表现较好，最坏 O(n²)，原地额外空间 O(1)，适当比较可保持稳定。",
+    "detail": "```js\nfunction insertionSort(a) {\n  for (let i = 1; i < a.length; i++) {\n    const value = a[i]\n    let j = i - 1\n    while (j >= 0 && a[j] > value) {\n      a[j + 1] = a[j]\n      j--\n    }\n    a[j + 1] = value\n  }\n  return a\n}\n```\n\n严格大于才移动，避免打乱相等元素顺序。即使用二分查找减少比较，数组元素移动仍可能是线性，因此最坏总时间不会自动变成 O(n log n)。",
+    "source": "https://opendsa-server.cs.vt.edu/ODSA/Books/Everything/html/InsertionSort.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/algorithm/insertionSort.md",
+    "reviewedAt": "2026-12-08",
+    "version": "通用算法；示例使用现代 JavaScript"
+  },
+  {
+    "id": "web-interview-algorithm-mergesort-357b150d",
+    "category": "algorithm",
+    "topic": "核心问答",
+    "title": "说说你对归并排序的理解？如何实现？应用场景？",
+    "tags": [
+      "algorithm",
+      "已修订"
+    ],
+    "summary": "归并排序把数据分成较小部分，分别排序后线性合并，时间 O(n log n)。常见数组实现需要 O(n) 额外空间；相等时优先取左侧可以保持稳定。",
+    "detail": "```js\nfunction mergeSort(a) {\n  if (a.length < 2) return a.slice()\n  const mid = Math.floor(a.length / 2)\n  const left = mergeSort(a.slice(0, mid))\n  const right = mergeSort(a.slice(mid))\n  const out = []\n  let i = 0, j = 0\n  while (i < left.length && j < right.length)\n    out.push(left[i] <= right[j] ? left[i++] : right[j++])\n  return out.concat(left.slice(i), right.slice(j))\n}\n```\n\n递归还占用 O(log n) 调用栈，切片实现有额外分配成本。处理超大数据时可使用复用缓冲区或外部排序，不能只看比较次数。",
+    "source": "https://opendsa-server.cs.vt.edu/ODSA/Books/Everything/html/Mergesort.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/algorithm/mergeSort.md",
+    "reviewedAt": "2026-12-08",
+    "version": "通用算法；示例使用现代 JavaScript"
+  },
+  {
+    "id": "web-interview-algorithm-quicksort-0d4e8f6b",
+    "category": "algorithm",
+    "topic": "核心问答",
+    "title": "说说你对快速排序的理解？如何实现？应用场景？",
+    "tags": [
+      "algorithm",
+      "已修订"
+    ],
+    "summary": "快速排序选择基准并分区，递归处理两侧。平均时间 O(n log n)，极端不平衡分区会退化到 O(n²)；随机基准或三路分区可改善常见坏情况，但不消除全部边界。",
+    "detail": "```js\nfunction quickSort(a) {\n  if (a.length < 2) return a.slice()\n  const pivot = a[Math.floor(a.length / 2)]\n  const left = [], equal = [], right = []\n  for (const value of a) {\n    if (value < pivot) left.push(value)\n    else if (value > pivot) right.push(value)\n    else equal.push(value)\n  }\n  return quickSort(left).concat(equal, quickSort(right))\n}\n```\n\n示例针对有限数值数组，使用额外数组，不能声称原地 O(1) 空间。生产排序优先内建实现；自行实现还需防止栈过深和异常比较值。",
+    "source": "https://opendsa-server.cs.vt.edu/ODSA/Books/Everything/html/Quicksort.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/algorithm/quickSort.md",
+    "reviewedAt": "2026-12-08",
+    "version": "通用算法；示例使用现代 JavaScript"
+  },
+  {
+    "id": "web-interview-algorithm-binarysearch-65036f30",
+    "category": "algorithm",
+    "topic": "核心问答",
+    "title": "说说你对二分查找的理解？如何实现？应用场景？",
+    "tags": [
+      "algorithm",
+      "已修订"
+    ],
+    "summary": "二分查找要求有序或满足单调判定条件，每次排除一半区间。数组随机访问下时间 O(log n)；链表等结构不能直接获得相同访问成本。",
+    "detail": "```js\nfunction lowerBound(a, value) {\n  let lo = 0, hi = a.length\n  while (lo < hi) {\n    const mid = lo + Math.floor((hi - lo) / 2)\n    if (a[mid] < value) lo = mid + 1\n    else hi = mid\n  }\n  return lo\n}\n```\n\n这里返回第一个不小于目标的位置，可能等于数组长度；查找存在性还需比较结果。半开区间有助于处理空数组和重复值，前端可用于滚动锚点定位。",
+    "source": "https://opendsa-server.cs.vt.edu/ODSA/Books/Everything/html/SortedSearch.html",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/algorithm/BinarySearch.md",
+    "reviewedAt": "2026-12-08",
+    "version": "通用算法；示例使用现代 JavaScript"
+  },
+  {
+    "id": "web-interview-algorithm-design1-94b304d3",
+    "category": "algorithm",
+    "topic": "核心问答",
+    "title": "说说说你对分而治之、动态规划的理解？区别？",
+    "tags": [
+      "algorithm",
+      "已修订"
+    ],
+    "summary": "分治把问题拆成子问题再合并；动态规划利用重叠子问题和状态转移避免重复计算。记忆化递归与自底向上表格都可实现动态规划。",
+    "detail": "例如归并排序的子问题独立，适合分治；最短编辑距离的前缀子问题重复，适合 DP。先定义状态含义、边界和转移，再讨论循环顺序与空间压缩。\n\n不要把所有递归都叫 DP，也不要只记公式而不解释它覆盖哪些选择。状态包含维度越多，时间和内存越容易爆炸，应先限制业务规模。",
+    "source": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/algorithm/design1.md",
+    "reviewedAt": "2026-12-08",
+    "version": "通用算法；示例使用现代 JavaScript"
+  },
+  {
+    "id": "web-interview-algorithm-design2-0ca89e52",
+    "category": "algorithm",
+    "topic": "核心问答",
+    "title": "说说你对贪心算法、回溯算法的理解？应用场景？",
+    "tags": [
+      "algorithm",
+      "已修订"
+    ],
+    "summary": "贪心每步选择局部最优，需要证明其能导向全局目标；回溯枚举决策并撤销状态，可配合剪枝搜索可行解。两者不是快慢不同的同一种算法。",
+    "detail": "区间调度按结束时间选择可证明最优；任意币值的找零不能直接假设贪心正确。回溯可用于组合、排列和约束搜索，但最坏规模通常指数增长。\n\n记录当前路径与已用元素，递归返回时恢复状态；生成答案时复制路径，避免多个答案引用同一数组。前端交互中需要上限、取消或 Worker，避免搜索卡死界面。",
+    "source": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/algorithm/design2.md",
+    "reviewedAt": "2026-12-08",
+    "version": "通用算法；示例使用现代 JavaScript"
+  },
+  {
+    "id": "web-interview-design-design-03265eca",
+    "category": "design",
+    "topic": "核心问答",
+    "title": "说说对设计模式的理解？常见的设计模式有哪些？",
+    "tags": [
+      "design",
+      "已修订"
+    ],
+    "summary": "设计模式是对常见职责与协作关系的总结，不是必须套用的类图。前端应先识别变化点、状态所有权和依赖，再选择最简单的组织方式。",
+    "detail": "策略用于替换算法，工厂用于集中创建，观察者用于通知依赖者，命令用于记录可撤销操作。JavaScript 的函数和模块常能直接表达这些关系。\n\n模式需要保留错误、清理和权限边界。只有一种实现时不必先造抽象工厂；大量包装若不减少实际复杂度，应优先合并或删除。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/design/design.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript / TypeScript"
+  },
+  {
+    "id": "web-interview-design-singleton-pattern-48a9bdc8",
+    "category": "design",
+    "topic": "核心问答",
+    "title": "说说你对单例模式的理解？如何实现？",
+    "tags": [
+      "design",
+      "已修订"
+    ],
+    "summary": "单例保证某个作用域只共享一个实例，例如同一应用中的配置服务。必须先定义“作用域”：模块实例、浏览器标签页、服务进程和服务器请求并不是同一范围。",
+    "detail": "模块导出对象可实现常见共享实例，但不同打包副本、Worker 或进程不一定共享。SSR 用户状态不能放在跨请求单例中，否则会串用户。\n\n测试时需要可重置或可注入依赖，避免隐藏的全局状态让用例互相影响。数据库连接池可按进程共享，当前用户凭证则按请求传递。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/design/Singleton%20Pattern.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript / TypeScript"
+  },
+  {
+    "id": "web-interview-design-factory-pattern-ad2a5326",
+    "category": "design",
+    "topic": "核心问答",
+    "title": "说说你对工厂模式的理解？应用场景？",
+    "tags": [
+      "design",
+      "已修订"
+    ],
+    "summary": "工厂集中处理对象创建与配置，使调用方依赖清晰接口。JavaScript 可以用普通函数和映射表实现，不必为每种类型定义一层工厂类。",
+    "detail": "```ts\nconst creators = { text: createTextNode, image: createImageNode }\nfunction createNode(type, input) {\n  const create = Object.hasOwn(creators, type) ? creators[type] : null\n  if (!create) throw new Error(\"未知节点类型\")\n  return create(input)\n}\n```\n\n示例中创建器应验证各自输入并返回统一节点结构。外部输入不能直接成为模块路径或执行代码，资源创建失败也要能清理已分配部分。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/design/Factory%20%20Pattern.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript / TypeScript"
+  },
+  {
+    "id": "web-interview-design-strategy-pattern-e5c53087",
+    "category": "design",
+    "topic": "核心问答",
+    "title": "说说你对策略模式的理解？应用场景？",
+    "tags": [
+      "design",
+      "已修订"
+    ],
+    "summary": "策略把可替换的算法封装到相同调用契约下，适合排序、布局或模型路由。调用方选择策略并传入数据，策略不应偷偷改变未声明的全局状态。",
+    "detail": "例如画布布局可选网格、树形与力导向算法；它们共享输入节点与输出坐标接口，但可能有不同约束和耗时。异步策略需接收取消信号，并验证结果仍属于当前文档版本。\n\n只有两个简单分支时直接条件判断可能更清楚。真正需要扩展时再用 Map 注册策略，并校验名称，避免把用户提供的字符串作为任意函数执行。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/design/Strategy%20Pattern.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript / TypeScript"
+  },
+  {
+    "id": "web-interview-design-proxy-pattern-ea43391f",
+    "category": "design",
+    "topic": "核心问答",
+    "title": "说说你对代理模式的理解？应用场景？",
+    "tags": [
+      "design",
+      "已修订"
+    ],
+    "summary": "代理在调用方与真实对象之间增加访问层，可实现缓存、日志、延迟加载或本地校验。它与 JavaScript Proxy API 有关联但不等同，普通包装函数也可实现模式。",
+    "detail": "例如请求代理可以合并同一查询的并发请求，但必须把用户、参数和权限维度纳入缓存键。取消一个订阅者时不应误停仍被其他订阅者需要的共享任务。\n\n代理应保持原操作的错误和返回语义，不能吞异常伪造成功。浏览器代理校验只是体验层，服务端仍需独立授权。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/design/Proxy%20Pattern.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript / TypeScript"
+  },
+  {
+    "id": "web-interview-design-observer-pattern-5a072704",
+    "category": "design",
+    "topic": "核心问答",
+    "title": "说说你对发布订阅、观察者模式的理解？区别？",
+    "tags": [
+      "design",
+      "已修订"
+    ],
+    "summary": "观察者通常由被观察对象直接通知订阅者；发布订阅通过事件通道解耦发送方与接收方。两者都需要明确同步/异步、顺序、错误与取消订阅语义。",
+    "detail": "```js\nfunction subscribe(listener) {\n  listeners.add(listener)\n  return () => listeners.delete(listener)\n}\n```\n\n组件卸载时执行返回的清理函数，避免重复监听。通知中有监听器抛错时，是否继续通知其他监听器应有明确约定。跨页面或服务的消息还需序号、去重和恢复，不能把一个内存事件总线当成可靠消息系统。",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/API/EventTarget",
+    "sourceLabel": "官方参考文档",
+    "upstreamSource": "https://github.com/febobo/web-interview/blob/7a688c8d941d3b9622fdb95f4c1089a1749b3630/docs/design/Observer%20%20Pattern.md",
+    "reviewedAt": "2026-12-08",
+    "version": "现代 JavaScript / TypeScript"
+  }
+]

@@ -1,0 +1,28 @@
+import type { Question } from '../types'
+
+export const vueQuestions: Question[] = [
+  { id: 'vue-ref-reactive', category: 'vue', reviewedAt: '2026-12-08', version: 'Vue 3.5 稳定版', topic: '响应式', title: 'ref 和 reactive 怎么选？', tags: ['高频', 'Vue 3'], legacyArticleId: 'vue-reactivity',
+    summary: 'ref 能包装基本类型和对象，在脚本中用 .value 访问；reactive 返回对象的响应式代理。独立状态通常使用 ref，需要组织一组相关属性时可用 reactive。',
+    detail: '```ts\nconst count = ref(0)\nconst form = reactive({ name: \'\', email: \'\' })\ncount.value++\nform.name = \'Ada\'\n```\n\n不要把 reactive 变量直接替换为一个普通对象。模板中的 ref 解包也有适用边界，例如响应式数组中的 ref 元素需要单独留意。\n\nVue 3 的代理可以追踪新增与删除属性，不再需要 Vue.set。注意直接修改原始对象、替换 reactive 变量或解构基本类型属性仍可能绕过预期连接。第三方实例可结合 shallowRef/markRaw 管理。',
+    source: 'https://vuejs.org/guide/essentials/reactivity-fundamentals.html' },
+  { id: 'vue-destructure', category: 'vue', reviewedAt: '2026-12-08', version: 'Vue 3.5 稳定版', topic: '响应式', title: '为什么解构 reactive 对象可能丢失响应式？', tags: ['高频', '易错点'], legacyArticleId: 'vue-reactivity',
+    summary: '解构基本类型属性得到的是当时的值，后续访问不再经过原对象的代理。需要保留属性连接时使用 toRef / toRefs，或者直接读取原对象属性。',
+    detail: '```ts\nconst state = reactive({ count: 0 })\nconst { count } = toRefs(state)\nstate.count++\nconsole.log(count.value) // 1\n```\n\n这里讨论普通 reactive 对象。Vue 编译器对特定语法（例如特定版本中的 defineProps 解构）可能有专门转换，不能混为一谈。\n\nVue 3.5 的 script setup 支持响应式 defineProps 解构；传给 watch 或组合式函数时仍应按需求传 getter，例如 watch(() => count, callback)。普通 reactive 解构规则与这一编译转换不同。',
+    followups: ['解构出来的值本身是响应式对象时，修改它的属性会怎样？'], source: 'https://vuejs.org/api/reactivity-utilities.html#torefs' },
+  { id: 'vue-props-emits', category: 'vue', reviewedAt: '2026-12-08', version: 'Vue 3.5 稳定版', topic: '组件通信', title: 'Vue 父子组件如何通信？为什么不直接修改 prop？', tags: ['高频', '组件通信'],
+    summary: '父组件通过 props 传数据，子组件通过 emits 通知父组件更新。保持单向数据流能让状态来源明确，避免子组件偷偷改变父组件拥有的数据。',
+    detail: '```vue\n<script setup lang="ts">\ndefineProps<{ count: number }>()\nconst emit = defineEmits<{ increment: [] }>()\n</script>\n<template>\n  <button @click="emit(\'increment\')">{{ count }}</button>\n</template>\n```\n\n对象 prop 的嵌套属性可能在技术上仍可修改，但容易造成隐式耦合，应优先用明确的事件表达修改意图。\n\n跨层传递依赖可使用 provide/inject，并由提供方统一暴露修改方法；跨路由共享业务状态可使用 Pinia。Vue 3 不再使用组件实例的 $on/$off/$once 作为事件总线。路由参数、URL 与服务器数据缓存各有自己的状态边界，不必全部放进 store。',
+    source: 'https://vuejs.org/guide/components/props.html#one-way-data-flow' },
+  { id: 'vue-v-model', category: 'vue', reviewedAt: '2026-12-08', version: 'Vue 3.5 稳定版', topic: '组件通信', title: '组件上的 v-model 本质是什么？', tags: ['双向绑定'],
+    summary: '默认由 modelValue prop 和 update:modelValue 事件组成：父组件提供当前值，子组件发事件请求更新。它是约定的属性与事件组合。',
+    detail: '```vue\n<!-- 父组件中的等价写法 -->\n<TextInput\n  :model-value="name"\n  @update:model-value="name = $event"\n/>\n```\n\nVue 3.4 起可使用 defineModel 简化组件内部声明；具名 v-model 会使用对应的 prop 和 update 事件。',
+    source: 'https://vuejs.org/guide/components/v-model.html' },
+  { id: 'vue-computed-watch', category: 'vue', reviewedAt: '2026-12-08', version: 'Vue 3.5 稳定版', topic: '组合式 API', title: 'computed 和 watch 的区别是什么？', tags: ['高频', '派生状态'],
+    summary: 'computed 声明可缓存的派生值，依赖变化后重新计算；watch 在指定数据变化时执行副作用，适合请求、存储或与外部系统同步。',
+    detail: '例如筛选后的商品列表适合 computed；筛选条件改变后请求服务端列表可以使用 watch，并处理旧请求的取消或结果过期。\n\ncomputed getter 应保持纯粹，避免在其中修改状态或发起异步请求。',
+    followups: ['watch 和 watchEffect 的依赖收集有什么区别？'], source: 'https://vuejs.org/guide/essentials/computed.html' },
+  { id: 'vue-composable', category: 'vue', reviewedAt: '2026-12-08', version: 'Vue 3.5 稳定版', topic: '组合式 API', title: '组合式函数应该如何管理副作用？', tags: ['Composable', '清理'], legacyArticleId: 'vue-composables',
+    summary: '在组合式函数中封装可复用的状态与生命周期逻辑，挂载后访问浏览器环境，卸载时释放事件监听、定时器或连接。',
+    detail: '```ts\nexport function useOnline() {\n  const online = ref(true)\n  const update = () => { online.value = navigator.onLine }\n  onMounted(() => {\n    update()\n    window.addEventListener(\'online\', update)\n    window.addEventListener(\'offline\', update)\n  })\n  onUnmounted(() => {\n    window.removeEventListener(\'online\', update)\n    window.removeEventListener(\'offline\', update)\n  })\n  return { online }\n}\n```\n\n示例中的 ref、onMounted、onUnmounted 从 vue 导入。navigator.onLine 只能提示连接状态，不保证某个接口能成功访问。\n\nmixin 在 Options API 中仍可用于既有项目，但隐式合并名称容易冲突。新逻辑优先显式接收参数、返回 ref 的组合式函数；每次调用默认独立实例，不会自动变成全局状态。',
+    source: 'https://vuejs.org/guide/reusability/composables.html' },
+]

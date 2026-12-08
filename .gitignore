@@ -1,0 +1,10 @@
+node_modules
+.npm-cache
+.playwright-mcp
+.cache
+dist
+*.local
+*.tsbuildinfo
+.env
+.env.*
+!.env.example

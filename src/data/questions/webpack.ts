@@ -1,0 +1,26 @@
+import type { Question } from '../types'
+
+export const webpackQuestions: Question[] = [
+  { id: 'webpack-flow', category: 'webpack', reviewedAt: '2026-12-08', version: 'Webpack 5', topic: '构建基础', title: 'Webpack 从入口到产物，经历了哪些步骤？', tags: ['高频', '构建流程'], legacyArticleId: 'webpack-pipeline',
+    summary: '从 entry 解析依赖，通过模块转换构建依赖图，再组织 chunk、优化并生成输出资源。插件可以在编译生命周期的不同阶段参与处理。',
+    detail: '可以按“解析依赖 → 转换模块 → 组织 chunk → 优化 → 输出”来理解。实际内部流程还会受到插件、缓存和构建模式影响。\n\n```js\nexport default {\n  mode: \'production\',\n  entry: \'./src/index.js\',\n  output: { filename: \'[name].[contenthash].js\' },\n}\n```', source: 'https://webpack.js.org/concepts/' },
+  { id: 'webpack-module-chunk', category: 'webpack', reviewedAt: '2026-12-08', version: 'Webpack 5', topic: '构建基础', title: 'module、chunk、bundle 分别指什么？', tags: ['基础概念'],
+    summary: 'module 是依赖图中的模块；chunk 是构建过程中组织的一组模块；bundle 通常指输出的打包文件。三者不是严格的一对一关系。',
+    detail: '一个入口可能产生入口 chunk 和动态导入 chunk，公共模块也可能被提取。一个 chunk 还可能关联 JavaScript、CSS 等不同输出资源。',
+    source: 'https://webpack.js.org/concepts/under-the-hood/' },
+  { id: 'webpack-loader-plugin', category: 'webpack', reviewedAt: '2026-12-08', version: 'Webpack 5', topic: '资源处理', title: 'Loader 和 Plugin 有什么区别？', tags: ['高频', 'Loader', 'Plugin'], legacyArticleId: 'webpack-pipeline',
+    summary: 'Loader 主要转换单个模块的内容，例如处理 CSS 或编译语言；Plugin 通过钩子参与构建生命周期，可以生成资源、优化产物或改变构建行为。',
+    detail: '例如 css-loader 处理 CSS 内的导入和 URL；用于生成 HTML 的插件会在构建流程中组织并输出页面。区分重点是作用范围和接入机制，不只是文件扩展名。\n\n编写 Loader 时接收源代码并返回转换结果，需要异步时使用 this.async 并正确传递错误与 source map。编写 Plugin 时提供 apply(compiler)，通过当前版本的 hooks 注册；处理资源通常使用 compilation 的资源阶段 API。不要把只适合单文件转换的逻辑扩展成全局插件，反之亦然。',
+    followups: ['为什么仅靠 Loader 不适合处理所有构建任务？'], source: 'https://webpack.js.org/concepts/loaders/' },
+  { id: 'webpack-loader-order', category: 'webpack', reviewedAt: '2026-12-08', version: 'Webpack 5', topic: '资源处理', title: 'Loader 数组的执行顺序是什么？', tags: ['易错点', 'Loader'],
+    summary: '普通转换阶段按从右到左、从下到上执行，前一个输出传给后一个。pitch 阶段则有不同顺序和短路机制，不能用普通阶段规则解释全部行为。',
+    detail: '```js\nuse: [\'style-loader\', \'css-loader\']\n```\n\n普通阶段先由 css-loader 处理 CSS 模块，再由 style-loader 生成将样式插入页面的逻辑。排查时先看匹配规则，再看转换链的输入输出。',
+    source: 'https://webpack.js.org/api/loaders/' },
+  { id: 'webpack-split', category: 'webpack', reviewedAt: '2026-12-08', version: 'Webpack 5', topic: '构建优化', title: '动态 import 和 SplitChunks 分别解决什么问题？', tags: ['高频', '代码分割'], legacyArticleId: 'webpack-splitting',
+    summary: '动态 import 提供按需加载边界；SplitChunks 根据配置提取共享或满足条件的模块，减少重复与改善缓存。分包效果需要结合实际请求和执行成本评估。',
+    detail: '```js\nasync function openEditor() {\n  try {\n    const { mountEditor } = await import(\'./editor.js\')\n    mountEditor()\n  } catch {\n    showError(\'编辑器加载失败，请重试\')\n  }\n}\n```\n\n网络断开或部署删除旧 chunk 都可能使加载失败，因此需要明确的恢复路径。',
+    pitfall: '拆成更多文件不自动等于更快；还要比较首屏体积、缓存命中率和进入懒加载功能的等待时间。', source: 'https://webpack.js.org/guides/code-splitting/' },
+  { id: 'webpack-tree-shaking', category: 'webpack', reviewedAt: '2026-12-08', version: 'Webpack 5', topic: '构建优化', title: 'Tree Shaking 生效需要注意什么？', tags: ['性能', 'Tree Shaking'], legacyArticleId: 'webpack-splitting',
+    summary: '依赖可静态分析的 ESM 导入导出、正确的副作用声明，以及生产优化流程。未使用的导出不代表整个模块一定可以安全删除。',
+    detail: 'sideEffects 描述模块执行是否可能产生外部影响。样式导入、全局注册和 polyfill 都可能有副作用。\n\n```json\n{ "sideEffects": ["*.css", "./src/register.js"] }\n```\n\n误写为 false 可能导致必要逻辑被移除，应通过构建产物和运行行为共同验证。', source: 'https://webpack.js.org/guides/tree-shaking/' },
+]
